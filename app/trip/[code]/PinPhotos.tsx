@@ -120,7 +120,7 @@ export function PinPhotos({
         </ul>
       )}
       {mine && open && pin.photo_count < 3 && (
-        <label className="flex min-h-11 cursor-pointer items-center self-start rounded-full bg-sunshine px-4 font-medium has-focus-visible:outline-2">
+        <label className="flex min-h-11 cursor-pointer items-center self-start rounded-full border-2 border-ink bg-white px-4 font-medium transition-colors hover:bg-cream has-focus-visible:outline-4 has-focus-visible:outline-ink">
           {busy ? "One moment…" : "Add a photo"}
           <input type="file" accept="image/*" disabled={busy} onChange={add} className="sr-only" />
         </label>

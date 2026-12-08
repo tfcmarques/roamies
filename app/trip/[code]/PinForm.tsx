@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import type { Point } from "@/components/MapView";
 import { PlaceSearch } from "@/components/PlaceSearch";
-import { Button, Choice, ErrorText, Field, inputClass, SmallButton } from "@/components/ui";
+import { Button, Checkbox, Choice, ErrorText, Field, Heading, Input, Select, Textarea } from "@/components/ui";
 import type { Enums, Tables } from "@/lib/database.types";
 import { pinCategories, pinTypes } from "@/lib/pins";
 import { nearest, searchPlaces } from "@/lib/places";
@@ -74,7 +74,7 @@ export function PinForm({
 
   return (
     <div className="flex flex-col gap-4">
-      <h2 className="text-2xl font-semibold">{pin ? "Edit pin" : "New pin"}</h2>
+      <Heading>{pin ? "Edit pin" : "New pin"}</Heading>
       <PlaceSearch
         label={pin ? "Move it: search, or tap the map" : "Search a place, or tap the map"}
         search={(q) => searchPlaces(q, trip.country_code, focus)}
@@ -86,29 +86,28 @@ export function PinForm({
       {at && (
         <form onSubmit={submit} className="flex flex-col gap-4">
           <Field label="Name">
-            <input
+            <Input
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
               maxLength={120}
               autoComplete="off"
-              className={inputClass}
             />
           </Field>
           <Choice name="type" legend="How much do you want it?" options={pinTypes} selected={pin?.type ?? "want"} />
           <Choice name="category" legend="See or eat?" options={pinCategories} selected={pin?.category ?? "see"} />
           <Field label="City">
             {/* keyed so a new location re-suggests the nearest city */}
-            <select key={suggestedCity} name="city" defaultValue={suggestedCity ?? undefined} className={inputClass}>
+            <Select key={suggestedCity} name="city" defaultValue={suggestedCity ?? undefined}>
               {cities.map((city) => (
                 <option key={city.id} value={city.id}>
                   {city.name}
                 </option>
               ))}
-            </select>
+            </Select>
           </Field>
-          <Field label={`Price per person in ${trip.currency} (optional)`}>
-            <input
+          <Field label={`Price per person in ${trip.currency}`} hint="Optional">
+            <Input
               name="price"
               type="number"
               inputMode="decimal"
@@ -116,36 +115,30 @@ export function PinForm({
               max="99999999"
               step="0.01"
               defaultValue={pin?.price ?? ""}
-              className={inputClass}
             />
           </Field>
           {asksSplurge && (
-            <label className="flex min-h-11 items-center gap-3 font-medium">
-              <input
-                type="checkbox"
-                name="splurge"
-                defaultChecked={pin?.splurge ?? false}
-                className="size-6 accent-coral"
-              />
-              Optional splurge, outside the core budget
-            </label>
+            <Checkbox
+              name="splurge"
+              defaultChecked={pin?.splurge ?? false}
+              label="Optional splurge, outside the core budget"
+            />
           )}
           <Field label="Note (optional)">
-            <textarea
+            <Textarea
               name="note"
               maxLength={280}
               rows={2}
               defaultValue={pin?.note ?? ""}
-              className={`${inputClass} py-2`}
             />
           </Field>
           <ErrorText>{error}</ErrorText>
           <Button disabled={busy || !name.trim()}>{pin ? "Save" : "Drop pin"}</Button>
         </form>
       )}
-      <SmallButton type="button" onClick={() => onDone()}>
+      <Button variant="secondary" type="button" onClick={() => onDone()}>
         Cancel
-      </SmallButton>
+      </Button>
     </div>
   );
 }

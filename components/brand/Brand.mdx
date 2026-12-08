@@ -1,0 +1,45 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { Do, Dont, Rules } from "../../.storybook/blocks/Rules";
+import * as Stories from "./Brand.stories";
+
+<Meta of={Stories} />
+
+# Archie and avatars
+
+**Archie** is the Roamies mascot: a white miniature Schnauzer puppy with a tiny red backpack. Each mood has a job.
+
+| Mood | Shows up when |
+| --- | --- |
+| `wave` | Hello: a welcome, an invite, a cleared trip |
+| `sniff` | Nothing here yet: an empty map or list |
+| `wiggle` | Something good: everyone voted, the budget fits |
+| `lead` | On the way: loading, the roadmap, today |
+| `scared` | Something went wrong in the story, like the homepage chat |
+
+<Canvas of={Stories.Moods} />
+<Controls />
+
+`ArchieIcon` is his face on a sunshine tile: the logo and favicon, always next to the name "Roamies" or a trip name.
+
+<Canvas of={Stories.Icon} />
+
+**Avatars** are animal emoji on a sunshine circle. Each friend picks one when they join.
+
+<Canvas of={Stories.Avatars} />
+
+## Usage rules
+
+<Rules>
+  <Do>
+    Use one Archie per screen, next to the message he's reacting to.
+  </Do>
+  <Dont>
+    Scatter him as decoration, or put several moods on one screen.
+  </Dont>
+  <Do>
+    Pick the mood that matches the moment from the table above.
+  </Do>
+  <Dont>
+    Recolor him or change his proportions. Edit `components/brand/Archie.tsx` for new art.
+  </Dont>
+</Rules>

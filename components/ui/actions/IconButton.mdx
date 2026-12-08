@@ -1,0 +1,35 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { Do, Dont, Rules } from "../../../.storybook/blocks/Rules";
+import { CloseIcon, HelpIcon, LockIcon } from "../icons/icons";
+import { Button, IconButton } from "./Button";
+import * as Stories from "./IconButton.stories";
+
+<Meta of={Stories} />
+
+# IconButton
+
+A round button with only an icon, for actions everyone recognizes by their icon: close a card, open the help tour. It always has a `label`, which screen readers say and a tooltip shows.
+
+<Canvas of={Stories.Default} />
+<Controls />
+
+Sizes match `Button`: `sm` is 44px and `md` is 48px, so an icon button sits level with a button of the same size.
+
+<Canvas of={Stories.Sizes} />
+
+## Usage rules
+
+<Rules>
+  <Do example={<IconButton label="Close" icon={<CloseIcon />} />}>
+    Use it for actions with a universal icon: close, help.
+  </Do>
+  <Dont example={<IconButton label="Lock these dates" icon={<LockIcon />} />}>
+    Use it for actions that need words. Locking dates is a `Button` with a label.
+  </Dont>
+  <Do example={<><Button>Next</Button><IconButton label="How it works" icon={<HelpIcon />} /></>}>
+    Pair it with buttons of the same size.
+  </Do>
+  <Dont>
+    Leave out the label, or write one that differs from what the icon means.
+  </Dont>
+</Rules>

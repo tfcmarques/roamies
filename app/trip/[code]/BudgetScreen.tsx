@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Archie } from "@/components/Archie";
-import { Avatar } from "@/components/Avatar";
-import { Button, Card, Choice, ErrorText, Field, inputClass, SmallButton } from "@/components/ui";
+import { Archie } from "@/components/brand/Archie";
+import { Avatar } from "@/components/brand/Avatar";
+import { Button, Card, Checkbox, Chip, Choice, ErrorText, Field, Heading, Input } from "@/components/ui";
 import type { Enums } from "@/lib/database.types";
 import { money } from "@/lib/money";
 import { supabase } from "@/lib/supabase";
@@ -34,7 +34,7 @@ export function BudgetScreen(props: TripData & { onChange: () => Promise<void> }
 
       {revealed.length > 0 && (
         <Card>
-          <h2 className="text-2xl font-semibold">Shared by choice</h2>
+          <Heading>Shared by choice</Heading>
           <ul className="flex flex-col gap-3">
             {members.flatMap((m) => {
               const shown = revealed.find((r) => r.member_id === m.id);
@@ -42,7 +42,7 @@ export function BudgetScreen(props: TripData & { onChange: () => Promise<void> }
                 <li key={m.id} className="flex items-center gap-3">
                   <Avatar id={m.avatar} />
                   <span className="grow font-medium">{m.id === me ? "You" : m.name}</span>
-                  {money(shown.private_max, trip.currency)}
+                  <span className="font-semibold tabular-nums">{money(shown.private_max, trip.currency)}</span>
                 </li>
               ) : (
                 []
@@ -80,10 +80,11 @@ function StatusCard({
     nothing_priced: "Nothing priced in the plan yet",
     no_proposal: "No budget proposed yet",
   }[status.status];
-  const color = { fits: "bg-teal", over: "bg-sunshine" }[status.status as string] ?? "bg-white";
+  const tone = status.status === "fits" ? "success" : status.status === "over" ? "highlight" : "plain";
 
   return (
-    <section className={`flex w-full items-center gap-4 rounded-card p-6 ${color}`}>
+    <Card tone={tone}>
+      <div className="flex items-center gap-4">
       {status.status === "fits" && (
         <Archie mood="wiggle" className="w-20 shrink-0" />
       )}
@@ -99,7 +100,8 @@ function StatusCard({
           </p>
         )}
       </div>
-    </section>
+      </div>
+    </Card>
   );
 }
 
@@ -136,7 +138,7 @@ function MyBudget({ me, trip, members, budget, onChange }: TripData & { onChange
 
   return (
     <Card>
-      <h2 className="text-2xl font-semibold">Your budget</h2>
+      <Heading>Your budget</Heading>
       <p>For spending during the trip: sights, food, tickets. Leave out flights and hotels.</p>
       {!isPrivate && trip.proposed_max !== null && (
         <div className="flex flex-col gap-3">
@@ -150,20 +152,20 @@ function MyBudget({ me, trip, members, budget, onChange }: TripData & { onChange
             per person
           </p>
           <div className="flex flex-wrap gap-2">
-            <Answer
+            <Chip
               pressed={budget?.proposal_response === "works_for_me"}
               disabled={busy}
               onClick={() => save({ proposal_response: "works_for_me" })}
             >
               Works for me
-            </Answer>
-            <Answer
+            </Chip>
+            <Chip
               pressed={budget?.proposal_response === "too_high"}
               disabled={busy}
               onClick={() => save({ proposal_response: "too_high" })}
             >
               Too high
-            </Answer>
+            </Chip>
           </div>
           <p>Only you can see your answer.</p>
         </div>
@@ -185,16 +187,8 @@ function MyBudget({ me, trip, members, budget, onChange }: TripData & { onChange
         >
           <Amount name="max" required={isPrivate} value={budget?.private_max ?? null} />
         </Field>
-        <label className="flex min-h-11 items-center gap-3 font-medium">
-          <input
-            type="checkbox"
-            name="revealed"
-            defaultChecked={budget?.revealed ?? false}
-            className="size-6 accent-coral"
-          />
-          Show my number to the group
-        </label>
-        <p>Private unless you tick the box.</p>
+        <Checkbox name="revealed" defaultChecked={budget?.revealed ?? false} label="Show my number to the group" />
+        <p className="-mt-3 text-sm text-ink/70">Private unless you tick the box</p>
         <Button disabled={busy}>Save</Button>
       </form>
       {members.length === 2 && (
@@ -236,7 +230,7 @@ function BudgetSettings({ trip, onChange }: TripData & { onChange: () => Promise
 
   return (
     <Card>
-      <h2 className="text-2xl font-semibold">Budget mode</h2>
+      <Heading>Budget mode</Heading>
       <form onSubmit={submit} className="flex flex-col gap-4">
         <Choice
           name="mode"
@@ -258,7 +252,7 @@ function BudgetSettings({ trip, onChange }: TripData & { onChange: () => Promise
         )}
         <p>Changing the mode or the amounts asks everyone to answer again. Private numbers are kept.</p>
         <ErrorText>{error}</ErrorText>
-        <SmallButton disabled={busy}>Save mode</SmallButton>
+        <Button variant="secondary" disabled={busy}>Save mode</Button>
       </form>
     </Card>
   );
@@ -266,7 +260,7 @@ function BudgetSettings({ trip, onChange }: TripData & { onChange: () => Promise
 
 function Amount({ name, value, required }: { name: string; value: number | null; required?: boolean }) {
   return (
-    <input
+    <Input
       name={name}
       type="number"
       inputMode="decimal"
@@ -276,25 +270,7 @@ function Amount({ name, value, required }: { name: string; value: number | null;
       required={required}
       defaultValue={value ?? ""}
       autoComplete="off"
-      className={inputClass}
     />
   );
 }
 
-function Answer({
-  pressed,
-  ...props
-}: {
-  pressed: boolean;
-  disabled: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      {...props}
-      aria-pressed={pressed}
-      className="min-h-11 rounded-full border-2 border-ink px-5 font-medium aria-pressed:bg-sunshine disabled:opacity-60"
-    />
-  );
-}

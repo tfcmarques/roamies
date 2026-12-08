@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ErrorText, Field, inputClass, SmallButton } from "@/components/ui";
+import { Button, ErrorText, Field, Textarea } from "@/components/ui";
 import type { Tables } from "@/lib/database.types";
 import type { Pin } from "@/lib/pins";
 import { supabase } from "@/lib/supabase";
@@ -74,10 +74,10 @@ export function PinComments({
       )}
       <form onSubmit={add} className="flex flex-col gap-2">
         <Field label="Add a comment">
-          <textarea name="body" required maxLength={280} rows={2} className={`${inputClass} py-2`} />
+          <Textarea name="body" required maxLength={280} rows={2} />
         </Field>
         <ErrorText>{error}</ErrorText>
-        <SmallButton disabled={busy}>Post</SmallButton>
+        <Button variant="secondary" disabled={busy}>Post</Button>
       </form>
     </div>
   );

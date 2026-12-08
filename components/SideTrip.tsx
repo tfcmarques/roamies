@@ -10,7 +10,7 @@ export function SideTrip({
   members: Tables<"members">[];
 }) {
   return (
-    <p className="rounded-2xl border-2 border-dashed border-ink/50 px-4 py-2">
+    <p className="rounded-2xl border-2 border-dashed border-ink/40 px-4 py-2 text-sm">
       Side trip nearby: {pin.name}
       {", "}
       {pin.member_id === me ? "yours" : `with ${members.find((m) => m.id === pin.member_id)?.name}`}

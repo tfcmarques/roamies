@@ -1,0 +1,76 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { Do, Dont, Rules } from "../../../.storybook/blocks/Rules";
+import { Button } from "./Button";
+import * as Stories from "./Button.stories";
+
+<Meta of={Stories} />
+
+# Button
+
+Starts an action: save, vote, add, lock. Use `ButtonLink` when it goes somewhere instead, like "Start a trip".
+
+<Canvas of={Stories.Primary} />
+<Controls />
+
+## Variants
+
+- **Primary**: the one action that moves the trip forward on this card or screen. Coral.
+- **Secondary**: other actions that matter but aren't the point. White with an ink outline.
+- **Quiet**: small, low-stakes actions: Cancel, Not now, Skip, Remove. Underlined text.
+
+<Canvas of={Stories.Pair} />
+
+## Sizes
+
+All variants of one size share a height, so a row of buttons lines up.
+
+| Size | Height | Text | Use for |
+| --- | --- | --- | --- |
+| `sm` | 44px | 16px | Dense rows: a stop's menu, proposals, member actions |
+| `md` | 48px | 18px | Almost everything in the app. The default |
+| `lg` | 56px | 20px bold | Marketing pages only: the homepage hero and closing call |
+
+Primary `sm` and `md` use the deeper coral (`coral-dark`), because white text on the bright coral is only readable large and bold. `lg` uses the bright coral.
+
+<Canvas of={Stories.Sizes} />
+
+## With an icon
+
+Icons go before the label, at their default size. The label always stays: an icon alone is an `IconButton`.
+
+<Canvas of={Stories.WithIcon} />
+
+## Usage rules
+
+<Rules>
+  <Do example={<><Button>Use this plan</Button><Button variant="secondary">Suggest again</Button></>}>
+    Give buttons side by side the same size, with the primary one first.
+  </Do>
+  <Dont example={<><Button size="lg">Use this plan</Button><Button variant="secondary" size="sm">Suggest again</Button></>}>
+    Mix sizes in one row. They stop lining up and the bigger one shouts.
+  </Dont>
+  <Do example={<><Button>Save</Button><Button variant="quiet">Cancel</Button></>}>
+    Use one primary per card. Everything else is secondary or quiet.
+  </Do>
+  <Dont example={<><Button>Save</Button><Button>Remove</Button></>}>
+    Put two primary buttons next to each other. Nobody can tell which one matters.
+  </Dont>
+  <Do example={<Button>Lock these dates</Button>}>
+    Write short labels that start with a verb and say what happens.
+  </Do>
+  <Dont example={<Button>Lock in Fri 1 Jan to Sun 3 Jan</Button>}>
+    Put details in the label. They belong in the card, so the button stays one line.
+  </Dont>
+  <Do>
+    Pass `className` only for layout, like `max-md:ml-auto`.
+  </Do>
+  <Dont>
+    Override colors, padding or font size with `className`. Pick a variant and a size instead.
+  </Dont>
+  <Do>
+    Use `lg` on marketing pages, and `md` everywhere in the app.
+  </Do>
+  <Dont>
+    Stretch a button to the full width of a card. Buttons fit their label.
+  </Dont>
+</Rules>

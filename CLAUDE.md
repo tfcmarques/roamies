@@ -37,6 +37,8 @@ Sunny and playful, Headspace/Duolingo spirit: bright flat colors, chunky rounded
 
 Font: Fredoka (Google Fonts) or a similar rounded typeface. Put colors and font in one theme file so they're easy to change.
 
+**Design system:** build UI from `@/components/ui` (Button, Card, Field, Heading, Stop…), icons from `@/components/ui/icons/icons`, Archie and avatars from `@/components/brand`. Each component's sizes, variants and do's and don'ts are documented in Storybook (`npm run storybook`). Don't restyle components with `className` beyond layout; add a variant instead and document it.
+
 Mascot **Archie**: white miniature Schnauzer puppy, black eyes, black nose, tiny red backpack. Until final art exists, use a clearly marked placeholder component (`<Archie mood="wave" | "sniff" | "wiggle" | "lead" />`) so art can be swapped in later.
 
 ## Suggested build order

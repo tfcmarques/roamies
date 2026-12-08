@@ -31,6 +31,9 @@
   .archie-leg-a {
     animation: archie-step 0.45s ease-in-out infinite alternate;
   }
+  .archie-tremble {
+    animation: archie-tremble 0.08s linear infinite alternate;
+  }
   .archie-leg-b {
     animation: archie-step 0.45s ease-in-out infinite alternate-reverse;
   }
@@ -85,9 +88,17 @@
 }
 @keyframes archie-step {
   from {
-    transform: translateX(-5px);
+    transform: rotate(-14deg);
   }
   to {
-    transform: translateX(5px);
+    transform: rotate(14deg);
+  }
+}
+@keyframes archie-tremble {
+  from {
+    transform: translateX(-1.5px);
+  }
+  to {
+    transform: translateX(1.5px);
   }
 }

@@ -1,5 +1,5 @@
-import { Archie } from "@/components/Archie";
-import { Button, Card, ErrorText, SmallButton } from "@/components/ui";
+import { Archie } from "@/components/brand/Archie";
+import { Button, Card, ErrorText, Heading } from "@/components/ui";
 import { dayLabel } from "@/lib/dates";
 import { pinIcons } from "@/lib/pins";
 import type { TripData } from "./TripScreen";
@@ -30,7 +30,7 @@ export function PlanPreview({
         <div className="flex items-center gap-4">
           <Archie mood="lead" className="w-20 shrink-0" />
           <div>
-            <h2 className="text-2xl font-semibold">A suggested plan</h2>
+            <Heading>A suggested plan</Heading>
             <p>
               Grouped by area, most voted first.
               {left > 0 && ` ${left} ${left === 1 ? "pin doesn't" : "pins don't"} fit.`}
@@ -42,11 +42,11 @@ export function PlanPreview({
         <Button disabled={busy} onClick={onAccept}>
           Use this plan
         </Button>
-        <SmallButton onClick={onCancel}>Not now</SmallButton>
+        <Button variant="quiet" onClick={onCancel}>Not now</Button>
       </Card>
       {preview.map((ids, i) => (
         <Card key={i}>
-          <h3 className="text-xl font-semibold">{dayLabel(i, trip.start_date, trip.end_date)}</h3>
+          <Heading as="h3" size="item">{dayLabel(i, trip.start_date, trip.end_date)}</Heading>
           <ol className="flex flex-col gap-2">
             {ids.map((id) => {
               const pin = pinById.get(id);

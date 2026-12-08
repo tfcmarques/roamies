@@ -1,0 +1,57 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { Do, Dont, Rules } from "../../../.storybook/blocks/Rules";
+import { Heading, Text } from "./Typography";
+import * as Stories from "./Typography.stories";
+
+<Meta of={Stories} />
+
+# Typography
+
+One family: **Fredoka**, a rounded sans loaded from Google Fonts in `theme/fonts.ts` and mapped to `font-sans` in `theme/theme.css`. Its round ends match Archie and the pill shapes. To change the font, edit those two files and nothing else.
+
+## Headings
+
+`Heading` sets size and weight; `as` sets the level for screen readers. Pick the level from the page outline and the size from what it titles.
+
+| Size | Px (phone → laptop) | Use for |
+| --- | --- | --- |
+| `display` | 48 → 72 | The one line that opens a marketing page |
+| `title` | 36 → 48 | Page titles, landing section titles |
+| `section` | 24 | Card and panel titles. The default |
+| `item` | 20 | Groups inside a card: a day, a list |
+
+<Canvas of={Stories.HeadingScale} />
+<Controls />
+
+## Text
+
+`Text` has four sizes and two tones. `muted` (ink at 70%) is for hints and meta; it still reads at 5.6:1 on cream.
+
+<Canvas of={Stories.TextScale} />
+
+## Weights
+
+<Canvas of={Stories.Weights} />
+
+## Usage rules
+
+<Rules>
+  <Do example={<Heading>Who&apos;s coming</Heading>}>
+    Use `Heading` and `Text` instead of writing font sizes by hand.
+  </Do>
+  <Dont example={<h2 className="text-3xl font-bold text-coral">Who&apos;s coming</h2>}>
+    Color headings coral or make them bold. Headings are semibold ink.
+  </Dont>
+  <Do example={<Text size="small" tone="muted">Gets you back in on another phone or laptop</Text>}>
+    Show secondary information with the muted tone, at small size.
+  </Do>
+  <Dont example={<p className="text-xs text-ink/40">Gets you back in on another phone</p>}>
+    Go below 14px or fade text past 70%. It stops being readable.
+  </Dont>
+  <Do>
+    Write in sentence case, without a period at the end of headings, labels and buttons.
+  </Do>
+  <Dont>
+    Use exclamation marks, all caps or italics for emphasis.
+  </Dont>
+</Rules>

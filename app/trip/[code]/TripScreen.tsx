@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { Archie } from "@/components/Archie";
-import { Button, buttonClass } from "@/components/ui";
+import { Archie } from "@/components/brand/Archie";
+import { Button, ButtonLink, Heading } from "@/components/ui";
 import { ensureSession, supabase } from "@/lib/supabase";
 import type { Tables } from "@/lib/database.types";
 import type { Pin } from "@/lib/pins";
@@ -199,14 +198,12 @@ export function TripScreen({ code }: { code: string }) {
       return (
         <Narrow>
           <Archie mood="wave" className="w-44" />
-          <h1 className="text-center text-3xl font-bold text-coral">This trip was cleared</h1>
+          <Heading as="h1" size="title" className="text-center">This trip was cleared</Heading>
           <p className="text-center text-balance">
             Trips are deleted two weeks after they end. If yours is still going, check that the link
             is complete.
           </p>
-          <Link href="/new" className={buttonClass}>
-            Start a new trip
-          </Link>
+          <ButtonLink href="/new">Start a new trip</ButtonLink>
         </Narrow>
       );
     case "join":

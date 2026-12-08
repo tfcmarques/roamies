@@ -1,0 +1,31 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introduction" />
+
+# Roamies design system
+
+Roamies helps a group of friends plan a trip everyone can go on: pin places on a shared map, vote, and turn it into a day plan that fits everyone's budget. The interface should feel **sunny, chatty and a little cheeky**, like a paper road map with stickers, and be as clear as a board game.
+
+## Principles
+
+1. **One main action per card.** Coral is precious: one primary button, the rest secondary or quiet.
+2. **Same size, same height.** Every variant of a size shares its height, so buttons, inputs and chips line up.
+3. **Color means something.** Teal is done or good, sunshine is picked or now, coral is the action. Surfaces stay white and cream.
+4. **The stop is the signature.** Numbered, ink-ringed circles on a dashed route mark steps, days and progress.
+5. **Plain words.** Sentence case, no exclamation marks, short labels that start with a verb.
+
+## Where things live
+
+| Folder | What |
+| --- | --- |
+| `components/ui/actions` | Button, ButtonLink, IconButton |
+| `components/ui/forms` | Field, Input, Select, Textarea, PinInput, Checkbox, Choice, ErrorText |
+| `components/ui/content` | Card, Stop, Badge, Chip |
+| `components/ui/typography` | Heading, Text |
+| `components/ui/icons` | Line icons |
+| `components/brand` | Archie, ArchieIcon, Avatar |
+| `theme` | Colors, radius, font and motion tokens |
+
+Import components from `@/components/ui`, icons from `@/components/ui/icons/icons`.
+
+Run `npm run storybook` to browse everything at http://localhost:6006.

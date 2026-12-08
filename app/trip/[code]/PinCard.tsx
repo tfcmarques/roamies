@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useEffectEvent, useState } from "react";
-import { Avatar } from "@/components/Avatar";
-import { Button, ErrorText, SmallButton } from "@/components/ui";
+import { Avatar } from "@/components/brand/Avatar";
+import { ArrowOutIcon, CloseIcon } from "@/components/ui/icons/icons";
+import { Badge, Button, buttonStyles, ErrorText, IconButton } from "@/components/ui";
 import { confirmAction } from "@/lib/confirm";
 import { money } from "@/lib/money";
 import { pinCategories, pinTypes, voteCount, type Pin } from "@/lib/pins";
@@ -93,15 +94,13 @@ export function PinCard({
     <>
       <div className="flex items-start justify-between gap-2">
         <h2 className="min-w-0 text-2xl font-semibold break-words">{pin.name}</h2>
-        <SmallButton onClick={onClose}>Close</SmallButton>
+        <IconButton label="Close" icon={<CloseIcon />} onClick={onClose} />
       </div>
       <PinPhotos pin={pin} mine={mine} open={open} onChange={onChange} />
       <p className="flex flex-wrap gap-2 font-medium">
-        <span className="rounded-full bg-sunshine px-3 py-1">{pinTypes[pin.type]}</span>
-        <span className="rounded-full bg-cream px-3 py-1">{pinCategories[pin.category]}</span>
-        {pin.price !== null && (
-          <span className="rounded-full bg-cream px-3 py-1">{money(pin.price, trip.currency)}</span>
-        )}
+        <Badge tone="highlight">{pinTypes[pin.type]}</Badge>
+        <Badge>{pinCategories[pin.category]}</Badge>
+        {pin.price !== null && <Badge>{money(pin.price, trip.currency)}</Badge>}
       </p>
       {trip.budgets_on && trip.budget_mode === "core_plus_extras" && pin.splurge && (
         <p className="font-medium">Optional splurge, outside the core budget.</p>
@@ -151,19 +150,20 @@ export function PinCard({
         href={reviewsUrl(pin.name, city?.name ?? "")}
         target="_blank"
         rel="noopener noreferrer"
-        className="min-h-11 content-center self-start rounded-full bg-cream px-4 font-medium"
+        className={`${buttonStyles({ variant: "secondary", size: "sm" })} self-start`}
       >
         Look up reviews
+        <ArrowOutIcon className="size-4" />
       </a>
       <PinComments pin={pin} me={me} members={members} onChange={onChange} />
       {open && mine && (
         <div className="flex flex-wrap gap-2">
-          <SmallButton onClick={onEdit}>Edit</SmallButton>
-          <SmallButton onClick={remove}>Remove</SmallButton>
+          <Button variant="secondary" onClick={onEdit}>Edit</Button>
+          <Button variant="secondary" onClick={remove}>Remove</Button>
           {(pin.wiki_title || pin.wiki_file) && (
-            <SmallButton disabled={busy} onClick={forgetWiki}>
+            <Button variant="quiet" disabled={busy} onClick={forgetWiki}>
               Wrong place? Hide its Wikipedia info
-            </SmallButton>
+            </Button>
           )}
         </div>
       )}

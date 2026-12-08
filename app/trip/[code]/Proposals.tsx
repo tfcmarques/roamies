@@ -1,4 +1,4 @@
-import { Card, SmallButton } from "@/components/ui";
+import { Button, Card, Heading } from "@/components/ui";
 import { supabase } from "@/lib/supabase";
 import type { TripData } from "./TripScreen";
 
@@ -23,7 +23,7 @@ export function Proposals({
 }) {
   return (
     <Card>
-      <h2 className="text-2xl font-semibold">Proposed changes</h2>
+      <Heading>Proposed changes</Heading>
       <ul className="flex flex-col gap-4">
         {proposals.map((p) => {
           const day = days.findIndex((d) => d.id === p.day_id) + 1;
@@ -43,22 +43,22 @@ export function Proposals({
                 <div className="flex flex-wrap gap-2">
                   {isOrganizer &&
                     ([true, false] as const).map((approve) => (
-                      <SmallButton
+                      <Button variant="secondary" size="sm"
                         key={String(approve)}
                         disabled={busy}
                         aria-label={`${approve ? "Approve" : "Decline"}: ${what}`}
                         onClick={() => run(() => supabase.rpc("decide_proposal", { proposal: p.id, approve }))}
                       >
                         {approve ? "Approve" : "Decline"}
-                      </SmallButton>
+                      </Button>
                     ))}
                   {p.member_id === me && (
-                    <SmallButton
+                    <Button variant="secondary" size="sm"
                       disabled={busy}
                       onClick={() => run(() => supabase.from("plan_proposals").delete().eq("id", p.id).select("id"))}
                     >
                       Withdraw
-                    </SmallButton>
+                    </Button>
                   )}
                 </div>
               )}

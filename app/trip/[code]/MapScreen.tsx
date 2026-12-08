@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Archie } from "@/components/Archie";
+import { Archie } from "@/components/brand/Archie";
 import { LazyMap } from "@/components/LazyMap";
 import type { PinLabel, Point, Route, Target } from "@/components/MapView";
 import { PlaceSearch } from "@/components/PlaceSearch";
-import { Button, ErrorText, SmallButton } from "@/components/ui";
+import { LockIcon, PlusIcon } from "@/components/ui/icons/icons";
+import { Button, Chip, ErrorText } from "@/components/ui";
 import { confirmAction } from "@/lib/confirm";
 import { voters } from "@/lib/pins";
 import { countryBounds, searchCities, type Bounds, type Place } from "@/lib/places";
@@ -164,15 +165,13 @@ export function MapScreen({
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-start gap-3 p-3 pb-16 sm:pb-10">
         {!panel && !roadmap && everyoneVoted && !celebrated && (
-          <Sheet>
-            <div className="flex items-center gap-4">
-              <Archie mood="wiggle" className="w-20 shrink-0" />
-              <p role="status" className="text-lg">
-                Everyone has voted! Archie is doing the happy wiggle.
-              </p>
-            </div>
-            <SmallButton onClick={dismissCelebration}>Good boy, Archie</SmallButton>
-          </Sheet>
+          <section className="pointer-events-auto flex w-full items-center gap-3 rounded-3xl border-2 border-ink bg-teal p-3 pr-4 sm:w-96">
+            <Archie mood="wiggle" className="w-14 shrink-0" />
+            <p role="status" className="grow font-medium">
+              Everyone has voted. Archie is doing the happy wiggle
+            </p>
+            <Button variant="quiet" onClick={dismissCelebration}>Good boy</Button>
+          </section>
         )}
         {!panel && !cities.length && open && (
           <Sheet>
@@ -190,18 +189,24 @@ export function MapScreen({
               <p className="text-lg">No pins in {city.name} yet. Archie is sniffing around.</p>
             </div>
             {open && (isOrganizer || city.added_by === me) && (
-              <SmallButton onClick={removeCity}>Remove {city.name}</SmallButton>
+              <Button variant="secondary" onClick={removeCity}>Remove {city.name}</Button>
             )}
             <ErrorText>{error}</ErrorText>
           </Sheet>
         )}
         {!panel && cities.length > 0 && open && (
           <div className="pointer-events-auto">
-            <Button onClick={() => show({ kind: "form", at: null })}>Add a pin</Button>
+            <Button onClick={() => show({ kind: "form", at: null })}>
+              <PlusIcon />
+              Add a pin
+            </Button>
           </div>
         )}
         {!open && !panel && !roadmap && (
-          <p className="rounded-full bg-white px-4 py-2 font-medium">Dates are locked, so pins are too.</p>
+          <p className="pointer-events-auto flex items-center gap-2 rounded-full border-2 border-ink/10 bg-white px-4 py-2 text-sm font-medium">
+            <LockIcon className="size-4" />
+            Dates are locked, so pins are too
+          </p>
         )}
 
         {panel?.kind === "city" && (
@@ -212,7 +217,7 @@ export function MapScreen({
               onPick={addCity}
             />
             <ErrorText>{error}</ErrorText>
-            <SmallButton onClick={() => show(null)}>Cancel</SmallButton>
+            <Button variant="quiet" onClick={() => show(null)}>Cancel</Button>
           </Sheet>
         )}
 
@@ -274,28 +279,9 @@ function wasCelebrated(tripId: string) {
 
 function Sheet({ children }: { children: React.ReactNode }) {
   return (
-    <section className="pointer-events-auto flex max-h-[45dvh] w-full flex-col gap-4 overflow-y-auto rounded-card bg-white p-5 shadow-lg sm:max-h-[70dvh] sm:w-96">
+    <section className="pointer-events-auto flex max-h-[45dvh] w-full flex-col gap-4 overflow-y-auto rounded-3xl border-2 border-ink/10 bg-white p-5 shadow-lg sm:max-h-[70dvh] sm:w-96">
       {children}
     </section>
   );
 }
 
-function Chip({
-  pressed,
-  onClick,
-  children,
-}: {
-  pressed?: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      aria-pressed={pressed}
-      onClick={onClick}
-      className="min-h-11 shrink-0 rounded-full border-2 border-ink bg-white px-4 font-medium aria-pressed:bg-sunshine"
-    >
-      {children}
-    </button>
-  );
-}

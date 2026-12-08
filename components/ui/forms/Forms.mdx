@@ -1,0 +1,54 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { Do, Dont, Rules } from "../../../.storybook/blocks/Rules";
+import { Choice, Field, Input, Select } from "./Forms";
+import * as Stories from "./Forms.stories";
+
+<Meta of={Stories} />
+
+# Forms
+
+`Field` puts a label above its control, with an optional hint underneath. Controls are `Input`, `Select`, `Textarea` and `PinInput`: all 48px tall with the same border, radius and yellow focus ring. `Checkbox`, `Choice` and `ErrorText` complete the set.
+
+<Canvas of={Stories.TextInput} />
+<Controls />
+
+## Hints
+
+A hint says what's worth knowing before filling in: that it's optional, or can't change later. It replaces asides in brackets.
+
+<Canvas of={Stories.WithHint} />
+
+## Choice
+
+For picking one of two to five options. Chips turn sunshine when picked. Six or more: use a `Select`.
+
+<Canvas of={Stories.ChoiceField} />
+
+## Errors
+
+`ErrorText` says what went wrong and what to do next. It hides itself while empty, so render it once below the fields and fill it in.
+
+<Canvas of={Stories.Error} />
+
+## Usage rules
+
+<Rules>
+  <Do example={<div className="w-full"><Field label="Starts" hint="Optional"><Input type="date" /></Field></div>}>
+    Put "Optional" or "Can't change later" in the hint.
+  </Do>
+  <Dont example={<div className="w-full"><Field label="Starts (optional, you can add it later)"><Input type="date" /></Field></div>}>
+    Pack asides into the label in brackets.
+  </Dont>
+  <Do example={<Choice name="d1" legend="See or eat?" options={{ see: "See", eat: "Eat" }} selected="see" />}>
+    Use `Choice` for a handful of options people should see at once.
+  </Do>
+  <Dont example={<div className="w-full"><Field label="See or eat?"><Select><option>See</option><option>Eat</option></Select></Field></div>}>
+    Hide two options in a `Select`. It takes an extra tap to see them.
+  </Dont>
+  <Do>
+    Keep every control in a form at full width of its column, and the submit button at the end.
+  </Do>
+  <Dont>
+    Use a placeholder as the label. It disappears as soon as people type.
+  </Dont>
+</Rules>

@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Avatar } from "@/components/Avatar";
-import { Card, ErrorText, inputClass, SmallButton } from "@/components/ui";
+import { Avatar } from "@/components/brand/Avatar";
+import { CheckIcon, CopyIcon, LockIcon } from "@/components/ui/icons/icons";
+import { Badge, Button, buttonStyles, Card, ErrorText, Heading, Input } from "@/components/ui";
 import type { Tables } from "@/lib/database.types";
 import { confirmAction } from "@/lib/confirm";
 import { voters } from "@/lib/pins";
@@ -66,18 +67,15 @@ export function MemberHome({
   return (
     <>
       <Card>
-        <h2 className="text-2xl font-semibold">Invite friends</h2>
-        <input
-          readOnly
-          aria-label="Invite link"
-          value={link}
-          onFocus={(e) => e.target.select()}
-          className={inputClass}
-        />
-        <div className="flex flex-wrap gap-2">
-          <SmallButton onClick={copy}>{copied ? "Copied" : "Copy link"}</SmallButton>
+        <Heading>Invite friends</Heading>
+        <Input readOnly aria-label="Invite link" value={link} onFocus={(e) => e.target.select()} />
+        <div className="flex flex-wrap items-center gap-3">
+          <Button onClick={copy}>
+            {copied ? <CheckIcon /> : <CopyIcon />}
+            {copied ? "Copied" : "Copy link"}
+          </Button>
           {isOrganizer && (
-            <SmallButton
+            <Button variant="quiet"
               disabled={busy}
               onClick={() =>
                 run(() =>
@@ -88,8 +86,9 @@ export function MemberHome({
                 )
               }
             >
+              <LockIcon className="size-4" />
               {trip.joining_locked ? "Unlock joining" : "Lock joining"}
-            </SmallButton>
+            </Button>
           )}
         </div>
         {trip.joining_locked && <p>Joining is locked. Nobody new can join.</p>}
@@ -97,13 +96,13 @@ export function MemberHome({
 
       {isOrganizer && (
         <Card>
-          <h2 className="text-2xl font-semibold">Budgets</h2>
+          <Heading>Budgets</Heading>
           <p>
             {trip.budgets_on
               ? "On. Turning them off hides the Budget tab; everyone's answers are kept."
               : "Off. Turn them on to see whether the plan fits everyone."}
           </p>
-          <SmallButton
+          <Button variant="secondary"
             disabled={busy}
             onClick={() =>
               run(() =>
@@ -112,48 +111,66 @@ export function MemberHome({
             }
           >
             {trip.budgets_on ? "Turn budgets off" : "Turn budgets on"}
-          </SmallButton>
+          </Button>
         </Card>
       )}
 
       {reset && (
         <Card>
-          <h2 className="text-2xl font-semibold">Reset code for {reset.name}</h2>
-          <p className="text-3xl font-bold tracking-wider select-all">{reset.code}</p>
+          <Heading>Reset code for {reset.name}</Heading>
+          <p className="rounded-2xl bg-cream px-4 py-3 text-center text-3xl font-semibold tracking-widest select-all">
+            {reset.code}
+          </p>
           <p>Send it to {reset.name} now: it works once and won&apos;t be shown again.</p>
-          <SmallButton onClick={() => setReset(null)}>Done</SmallButton>
+          <Button variant="secondary" onClick={() => setReset(null)}>Done</Button>
         </Card>
       )}
 
       <Card>
-        <h2 className="text-2xl font-semibold">Who&apos;s coming</h2>
+        <Heading>
+          Who&apos;s coming{" "}
+          <span className="font-normal text-ink/70">
+            · {members.filter((m) => voted.has(m.id)).length} of {members.length} voted
+          </span>
+        </Heading>
         <ErrorText>{error}</ErrorText>
-        <ul className="flex flex-col gap-4">
+        <ul className="flex flex-col gap-2">
           {members.map((m) => (
-            <li key={m.id} className="flex flex-wrap items-center gap-3">
+            <li key={m.id} className="flex flex-wrap items-center gap-3 rounded-2xl bg-cream p-2 pr-3">
               <Avatar id={m.avatar} />
-              <div className="grow">
+              <div className="min-w-0 grow basis-0">
                 <p className="text-lg font-medium">
                   {m.name}
-                  {m.id === me && " (you)"}
+                  {m.id === me && <span className="font-normal text-ink/70"> (you)</span>}
                 </p>
-                <p>
-                  {m.role === "organizer" ? "Roaming organizer" : "Roamer"}
-                  {" · "}
-                  {voted.has(m.id) ? "has voted" : "no votes yet"}
-                </p>
+                <p className="text-sm text-ink/70">{m.role === "organizer" ? "Roaming organizer" : "Roamer"}</p>
               </div>
+              {voted.has(m.id) ? (
+                <Badge tone="success">
+                  <CheckIcon className="size-4" />
+                  Voted
+                </Badge>
+              ) : (
+                <Badge tone="pending">No votes yet</Badge>
+              )}
               {isOrganizer && m.id !== me && (
-                <div className="flex flex-wrap gap-2">
-                  <SmallButton disabled={busy} onClick={() => resetPin(m)}>
-                    Reset PIN
-                  </SmallButton>
-                  {m.role === "roamer" && (
-                    <SmallButton disabled={busy} onClick={() => promote(m)}>
-                      Make organizer
-                    </SmallButton>
-                  )}
-                </div>
+                <details className="w-full">
+                  <summary
+                    className={`${buttonStyles({ variant: "secondary", size: "sm" })} min-h-10 w-fit cursor-pointer list-none text-sm [&::-webkit-details-marker]:hidden`}
+                  >
+                    Manage {m.name}
+                  </summary>
+                  <div className="flex flex-wrap gap-2 pt-2">
+                    <Button variant="secondary" size="sm" disabled={busy} onClick={() => resetPin(m)}>
+                      Reset PIN
+                    </Button>
+                    {m.role === "roamer" && (
+                      <Button variant="secondary" size="sm" disabled={busy} onClick={() => promote(m)}>
+                        Make organizer
+                      </Button>
+                    )}
+                  </div>
+                </details>
               )}
             </li>
           ))}

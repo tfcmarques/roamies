@@ -1,0 +1,47 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Swatch } from "../../../.storybook/blocks/Rules";
+
+<Meta title="Foundations/Colors" />
+
+# Colors
+
+Every color is a token in `theme/theme.css`, available as a Tailwind class (`bg-coral`, `text-ink`) or a CSS variable. Change a color there and nowhere else.
+
+## Brand
+
+<div className="grid gap-4 sm:grid-cols-3 not-prose">
+  <Swatch name="coral" value="#e8553e" use="Large primary buttons (lg) and illustration" ink={false} />
+  <Swatch name="coral-dark" value="#c9432e" use="Primary buttons sm and md, hover on lg. White text 4.9:1" ink={false} />
+  <Swatch name="coral-deep" value="#ad3826" use="Hover on coral-dark buttons" ink={false} />
+  <Swatch name="sunshine" value="#ffc94a" use="Picked and now: chips, current step, highlights" />
+  <Swatch name="teal" value="#2ec4b6" use="Done and good: votes, fits everyone" />
+  <Swatch name="cream" value="#fff6e5" use="Page background and rows inside cards" />
+  <Swatch name="ink" value="#2b2320" use="Text, outlines, borders at 10% for hairlines" ink={false} />
+  <Swatch name="white" value="#ffffff" use="Cards, inputs, secondary buttons" />
+</div>
+
+## Route colors
+
+One per day on the plan and roadmap, taking turns: `var(--route-1)` to `var(--route-6)`. All light enough for ink text.
+
+<div className="grid gap-4 sm:grid-cols-6 not-prose">
+  <Swatch name="route-1" value="#ff8a75" use="Day 1, 7" />
+  <Swatch name="route-2" value="#2ec4b6" use="Day 2, 8" />
+  <Swatch name="route-3" value="#ffc94a" use="Day 3, 9" />
+  <Swatch name="route-4" value="#a78bfa" use="Day 4, 10" />
+  <Swatch name="route-5" value="#5ab4f5" use="Day 5, 11" />
+  <Swatch name="route-6" value="#9ccc65" use="Day 6, 12" />
+</div>
+
+## Text
+
+- **Default**: `text-ink`.
+- **Muted**: `text-ink/70`, for hints and meta (5.6:1 on cream).
+- **On coral-dark**: white.
+- **On sunshine and teal**: ink.
+
+## Rules
+
+- Surfaces are white or cream. Color lives in buttons, status and route content, never in big backgrounds of app screens.
+- Teal, sunshine and coral each have one meaning. Don't use them as decoration.
+- Hairlines are `border-ink/10`; outlines that mean "you can press this" are solid `border-ink`.

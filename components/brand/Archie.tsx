@@ -5,6 +5,7 @@ const labels = {
   sniff: "Archie the white schnauzer puppy sniffing around",
   wiggle: "Archie the white schnauzer puppy doing a happy wiggle",
   lead: "Archie the white schnauzer puppy leading the way",
+  scared: "Archie the white schnauzer puppy looking scared",
 };
 
 export type ArchieMood = keyof typeof labels;
@@ -27,7 +28,7 @@ export function Archie({ mood, className }: { mood: ArchieMood; className?: stri
       aria-label={labels[mood]}
       className={`archie ${className ?? ""}`}
     >
-      {{ wave: <Wave />, sniff: <Sniff />, wiggle: <Wiggle />, lead: <Lead /> }[mood]}
+      {{ wave: <Wave />, sniff: <Sniff />, wiggle: <Wiggle />, lead: <Lead />, scared: <Scared /> }[mood]}
     </svg>
   );
 }
@@ -99,17 +100,42 @@ function Wiggle() {
   );
 }
 
+function Scared() {
+  return (
+    <>
+      <ellipse cx="100" cy="200" rx="46" ry="5" fill={INK} opacity=".12" />
+      <g className="archie-tremble">
+        <FrontBody />
+        {/* paws up by the chin */}
+        <path d="M74 156 C60 152 50 140 48 126 C44 116 56 110 62 118 C66 128 72 140 80 146 Z" fill={WHITE} {...thick} />
+        <path
+          d="M126 156 C140 152 150 140 152 126 C156 116 144 110 138 118 C134 128 128 140 120 146 Z"
+          fill={WHITE}
+          {...thick}
+        />
+        <FrontHead scared />
+      </g>
+      <path
+        d="M162 48 C156 58 154 64 158 68 C162 71 168 68 168 62 C168 58 165 53 162 48 Z"
+        fill="var(--archie-sweat)"
+        {...thin}
+      />
+      <path className="archie-lines" d="M28 92 q-6 6 0 12 q6 6 0 12 M178 98 q6 6 0 12 q-6 6 0 12" fill="none" {...thin} />
+    </>
+  );
+}
+
 function Sniff() {
   return (
     <g transform="translate(-14 0)">
       <ellipse cx="104" cy="196" rx="76" ry="5" fill={INK} opacity=".12" />
       <Leg x={68} y={150} height={40} far />
       <Leg x={108} y={150} height={40} far />
+      <Leg x={50} y={152} height={40} />
+      <Leg x={94} y={152} height={40} />
       <g transform="translate(-4 6)">
         <SideBody />
       </g>
-      <Leg x={50} y={152} height={40} />
-      <Leg x={94} y={152} height={40} />
       <g transform="translate(-12 6)">
         <SidePack />
       </g>
@@ -130,6 +156,8 @@ function Lead() {
       <g className="archie-walk">
         <Leg x={72} y={152} height={38} far step="b" />
         <Leg x={112} y={152} height={38} far step="a" />
+        <Leg x={56} y={152} height={40} step="a" />
+        <Leg x={100} y={152} height={40} step="b" />
         <g transform="translate(0 8)">
           <SideBody>
             <g className="archie-flag" style={pivot(78, 76)}>
@@ -142,8 +170,6 @@ function Lead() {
             </g>
           </SideBody>
         </g>
-        <Leg x={56} y={152} height={40} step="a" />
-        <Leg x={100} y={152} height={40} step="b" />
         <g transform="translate(-6 8)">
           <SidePack />
         </g>
@@ -181,7 +207,7 @@ function FrontBody() {
   );
 }
 
-function FrontHead({ laughing = false }: { laughing?: boolean }) {
+function FrontHead({ laughing = false, scared = false }: { laughing?: boolean; scared?: boolean }) {
   return (
     <>
       {/* ears */}
@@ -221,11 +247,18 @@ function FrontHead({ laughing = false }: { laughing?: boolean }) {
           <path d="M92 119 q8 -6 16 0 q-2 8 -8 8 q-6 0 -8 -8 Z" fill="var(--archie-tongue)" />
           <path d="M100 102 v7" fill="none" {...thin} />
         </>
+      ) : scared ? (
+        <path d="M100 103 v5 M86 114 q3.5 -4 7 0 q3.5 4 7 0 q3.5 -4 7 0 q3.5 4 7 0" fill="none" {...thin} />
       ) : (
         <path d="M100 103 v5 M100 108 q-7 7 -14 2 M100 108 q7 7 14 2" fill="none" {...thin} />
       )}
       {[79, 121].map((x) =>
-        laughing ? (
+        scared ? (
+          <g key={x}>
+            <circle cx={x} cy="80" r="11" fill={WHITE} {...thin} />
+            <circle cx={x} cy="81" r="4" fill="#000" />
+          </g>
+        ) : laughing ? (
           <path
             key={x}
             d={`M${x - 8} 83 q8 -11 16 0`}
@@ -241,13 +274,15 @@ function FrontHead({ laughing = false }: { laughing?: boolean }) {
           </g>
         ),
       )}
-      {/* eyebrows */}
+      {/* eyebrows, raised in the middle when scared */}
       <path
+        transform={scared ? "translate(0 -8) rotate(-14 78 66)" : undefined}
         d="M64 72 C62 60 74 54 92 64 C95 67 93 72 89 71 C82 67 76 69 71 75 C68 77 65 76 64 72 Z"
         fill={SHADE}
         {...thin}
       />
       <path
+        transform={scared ? "translate(0 -8) rotate(14 122 66)" : undefined}
         d="M136 72 C138 60 126 54 108 64 C105 67 107 72 111 71 C118 67 124 69 129 75 C132 77 135 76 136 72 Z"
         fill={SHADE}
         {...thin}
@@ -268,11 +303,10 @@ function SideBody({ children }: { children?: ReactNode }) {
       </g>
       {children}
       <path
-        d="M50 124 C50 106 68 102 92 102 C118 102 138 106 138 128 C138 148 124 154 98 154 C70 154 50 148 50 124 Z"
+        d="M52 128 C48 108 64 100 86 102 C102 103 114 98 128 96 C144 94 152 110 148 128 C146 142 138 152 128 154 q-5.5 9 -11 0 q-5.5 9 -11 0 q-5.5 9 -11 0 q-5.5 9 -11 0 q-5.5 9 -11 0 q-5.5 9 -11 0 C56 152 53 142 52 128 Z"
         fill={WHITE}
         {...thick}
       />
-      <path d="M62 150 q4 8 10 4 q4 8 11 3 q5 7 11 2 q6 6 12 1" fill="none" {...thin} />
     </>
   );
 }
@@ -336,6 +370,7 @@ function SideHead({ tongue = false }: { tongue?: boolean }) {
   );
 }
 
+/** A rounded leg with a paw, drawn under the body. With a step, it swings from the hip. */
 function Leg({
   x,
   y,
@@ -349,13 +384,15 @@ function Leg({
   far?: boolean;
   step?: "a" | "b";
 }) {
+  const fill = far ? SHADE : WHITE;
+  const cx = x + 10;
+  const bottom = y + h - 6;
+  const d = `M${cx} ${y - 10} C${cx - 3} ${y + h * 0.4} ${cx + 2} ${y + h * 0.7} ${cx} ${bottom}`;
   return (
-    <g className={step && `archie-leg-${step}`}>
-      <path
-        d={`M${x} ${y} C${x - 2} ${y + h * 0.5} ${x - 1} ${y + h - 10} ${x} ${y + h - 4} C${x} ${y + h + 1} ${x + 4} ${y + h + 2} ${x + 8} ${y + h + 2} L${x + 20} ${y + h + 2} C${x + 27} ${y + h + 2} ${x + 27} ${y + h - 8} ${x + 20} ${y + h - 9} L${x + 19} ${y} Z`}
-        fill={far ? SHADE : WHITE}
-        {...thick}
-      />
+    <g className={step && `archie-leg-${step}`} style={step && pivot(cx, y - 6)}>
+      <path d={d} fill="none" {...round} strokeWidth="23" />
+      <ellipse cx={cx + 5} cy={bottom + 2} rx="12" ry="7.5" fill={fill} {...thick} />
+      <path d={d} fill="none" stroke={fill} strokeWidth="13" strokeLinecap="round" />
     </g>
   );
 }

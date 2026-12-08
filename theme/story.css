@@ -1,0 +1,118 @@
+/* The homepage hero plays once, when it comes into view: a plan goes wrong in a group chat,
+   then Archie panics and runs off, and the same trip comes together in Roamies.
+   Without motion, only the Roamies scene shows. */
+.story-chat,
+.story-scared,
+.story-run {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .story-in {
+    animation: story-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .story-pop {
+    animation: story-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .story-in.story-shake {
+    animation:
+      story-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both,
+      story-shake 0.5s ease-in-out;
+  }
+  .story-scared {
+    animation: story-scared 1.3s cubic-bezier(0.22, 1, 0.36, 1) 3.3s both;
+  }
+  .story-run {
+    animation: story-run 0.9s cubic-bezier(0.55, 0, 0.75, 0.3) 4.6s forwards; /* not backwards: hidden until he runs */
+  }
+  .story-chat {
+    animation: story-chat-out 0.5s cubic-bezier(0.22, 1, 0.36, 1) 4.9s both;
+  }
+  .story-roamies {
+    animation: story-roamies-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) 5.2s both;
+  }
+  .story:not(.story-play) * {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes story-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes story-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+@keyframes story-shake {
+  20% {
+    transform: rotate(-4deg);
+  }
+  40% {
+    transform: rotate(3deg);
+  }
+  60% {
+    transform: rotate(-2deg);
+  }
+  80% {
+    transform: rotate(1deg);
+  }
+}
+@keyframes story-chat-out {
+  from {
+    visibility: visible;
+  }
+  to {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(-32px) rotate(-3deg);
+  }
+}
+@keyframes story-roamies-in {
+  from {
+    opacity: 0;
+    transform: translateX(32px) rotate(3deg);
+  }
+}
+@keyframes story-scared {
+  0% {
+    visibility: visible;
+    opacity: 0;
+    transform: translateY(24px) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.05);
+  }
+  30%,
+  99% {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    visibility: hidden;
+  }
+}
+/* side-view Archie faces right, so he dashes off to the right, where Roamies slides in from */
+@keyframes story-run {
+  from {
+    visibility: visible;
+    transform: translateX(0);
+  }
+  99% {
+    visibility: visible;
+  }
+  to {
+    visibility: hidden;
+    transform: translateX(700%);
+  }
+}

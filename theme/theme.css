@@ -1,7 +1,8 @@
 /* All colors, radii and the font mapping live here. The typeface itself is loaded in fonts.ts. */
 @theme {
   --color-coral: #e8553e; /* primary, buttons. White text on coral only large and bold (3.6:1) */
-  --color-coral-dark: #c9432e; /* hover on coral buttons */
+  --color-coral-dark: #c9432e; /* hover on coral buttons, and app buttons: white text reads at any size (4.9:1) */
+  --color-coral-deep: #ad3826; /* hover on app buttons */
   --color-sunshine: #ffc94a; /* highlights, use ink text */
   --color-teal: #2ec4b6; /* success, "fits everyone", use ink text */
   --color-cream: #fff6e5; /* background */
@@ -29,4 +30,5 @@
   --archie-shade: #efe4d4;
   --archie-mouth: #7a1f2b;
   --archie-tongue: #ff8a8a;
+  --archie-sweat: #a8dcf5;
 }

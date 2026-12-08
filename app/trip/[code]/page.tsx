@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Archie } from "@/components/Archie";
+import { Archie } from "@/components/brand/Archie";
 import { TripScreen } from "./TripScreen";
 
 // The link is the invitation, so keep it out of search engines.

@@ -1,0 +1,78 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import { Do, Dont, Rules } from "../../../.storybook/blocks/Rules";
+import { Button } from "../actions/Button";
+import { CheckIcon } from "../icons/icons";
+import { Badge, Chip, Stop } from "./Content";
+import * as Stories from "./Content.stories";
+
+<Meta of={Stories} />
+
+# Card, Stop, Badge and Chip
+
+## Card
+
+Groups one topic: a form, a list, a status. White on the cream page with a hairline, 24px corners and 24px padding (20px on phones).
+
+<Canvas of={Stories.Plain} />
+<Controls />
+
+Two tones carry meaning and nothing else: `success` (teal) for good news like "Fits everyone", `highlight` (sunshine) for something that needs a look.
+
+<Canvas of={Stories.Success} />
+<Canvas of={Stories.Highlight} />
+
+## Stop
+
+The numbered, ink-ringed circle: Roamies' signature. It marks steps of a form, days of a plan and stops on a route. `current` rings it in coral for today or the step the group is on.
+
+| Size | Diameter | Use for |
+| --- | --- | --- |
+| `sm` | 24px | Checklists |
+| `md` | 32px | Stops in a list, progress |
+| `lg` | 40px | Form steps, day headers |
+| `xl` | 64px | Days on the roadmap |
+
+Color has a job: the day's route color for days and stops, teal for done, sunshine for now, white for later.
+
+<Canvas of={Stories.Stops} />
+
+## Badge
+
+A small, non-clickable label for a status or a fact.
+
+<Canvas of={Stories.Badges} />
+
+## Chip
+
+A toggle: a map filter, an answer to pick. Sunshine when on. `Choice` uses the same look for radio options.
+
+<Canvas of={Stories.Chips} />
+
+## Usage rules
+
+<Rules>
+  <Do example={<Stop size="lg" color="var(--route-1)">1</Stop>}>
+    Use `Stop` for anything numbered in order: steps, days, stops.
+  </Do>
+  <Dont example={<Stop size="lg">★</Stop>}>
+    Use it as decoration or put icons and emoji in it, except the check for done.
+  </Dont>
+  <Do example={<Badge tone="success"><CheckIcon className="size-4" />Voted</Badge>}>
+    Use `Badge` to show a state next to something.
+  </Do>
+  <Dont example={<Badge tone="highlight">Tap to vote</Badge>}>
+    Make a badge look clickable, or give it an action. That's a `Chip` or a `Button`.
+  </Dont>
+  <Do>
+    Keep one topic per `Card`, with its title first and at most one primary button.
+  </Do>
+  <Dont>
+    Nest cards inside cards. Use a cream row (`rounded-2xl bg-cream`) for items inside a card.
+  </Dont>
+  <Do example={<><Chip pressed>All cities</Chip><Chip>Lisbon</Chip></>}>
+    Use chips for filters and answers that stay on.
+  </Do>
+  <Dont example={<><Chip>Save</Chip><Chip>Remove</Chip></>}>
+    Use chips for one-off actions. Those are buttons.
+  </Dont>
+</Rules>

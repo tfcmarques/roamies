@@ -1,0 +1,32 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks";
+import { Do, Dont, Rules } from "../../../.storybook/blocks/Rules";
+import { Button } from "../actions/Button";
+import { MapIcon, PlusIcon } from "./icons";
+import * as Stories from "./Icons.stories";
+
+<Meta of={Stories} />
+
+# Icons
+
+Line icons from [Lucide](https://lucide.dev) (ISC license), copied into `components/ui/icons/icons.tsx` so the app needs no icon package. They draw in `currentColor` at 20px with a 2px stroke, matching the chunky ink outlines.
+
+<Canvas of={Stories.All} />
+
+To add one, copy its paths from Lucide into a new export in `icons.tsx`, using the shared `Icon` wrapper.
+
+## Usage rules
+
+<Rules>
+  <Do example={<Button variant="secondary"><PlusIcon />Add a day</Button>}>
+    Put an icon before a label when it helps people scan: tabs, add, lock, directions.
+  </Do>
+  <Dont example={<Button variant="secondary"><PlusIcon /><MapIcon />Add a day</Button>}>
+    Stack icons, or add one to every label.
+  </Dont>
+  <Do>
+    Let icons take the text color. Use `size-4` only inside small text, like badges and links.
+  </Do>
+  <Dont>
+    Use emoji as interface icons. Emoji are for content: the 📷 🍜 pin categories and the avatars.
+  </Dont>
+</Rules>

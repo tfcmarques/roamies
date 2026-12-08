@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Archie, type ArchieMood } from "@/components/Archie";
-import { Button, SmallButton } from "@/components/ui";
+import { Archie, type ArchieMood } from "@/components/brand/Archie";
+import { Button } from "@/components/ui";
 import type { Tab } from "./TripHome";
 
 type Step = { title: string; text: string; mood: ArchieMood; tab: Tab };
@@ -26,7 +26,7 @@ const budgetStep: Step = {
 
 const steps = (isOrganizer: boolean, budgets: boolean): Step[] => [
   {
-    title: "Welcome, roamie!",
+    title: "Welcome, roamie",
     text: "This is your group's trip. Everyone adds what they'd love to do, votes, and ends up with a plan that fits. Archie will show you around.",
     mood: "wave",
     tab: "map",
@@ -114,14 +114,23 @@ export function Onboarding({
       ref={dialog}
       onClose={close}
       aria-labelledby="onboarding-title"
-      className="mx-auto mt-auto mb-4 w-[calc(100%-2rem)] max-w-md rounded-card bg-white p-6 text-ink backdrop:bg-ink/50 sm:my-auto"
+      className="mx-auto mt-auto mb-4 w-[calc(100%-2rem)] max-w-md rounded-3xl border-2 border-ink bg-white p-6 text-ink backdrop:bg-ink/50 sm:my-auto"
     >
       <div className="flex flex-col gap-4">
         <div aria-live="polite" className="flex items-start gap-4">
           <Archie mood={step.mood} className="w-20 shrink-0" />
           <div className="flex min-w-0 flex-col gap-2">
-            <p className="text-sm">
-              {at + 1} of {all.length}
+            <p className="flex gap-1.5">
+              <span className="sr-only">
+                Step {at + 1} of {all.length}
+              </span>
+              {all.map((s, i) => (
+                <span
+                  key={s.title}
+                  aria-hidden
+                  className={`h-2 rounded-full ${i === at ? "w-6 bg-coral" : i < at ? "w-2 bg-ink" : "w-2 bg-ink/20"}`}
+                />
+              ))}
             </p>
             <h2 ref={title} id="onboarding-title" tabIndex={-1} className="text-2xl font-semibold outline-none">
               {step.title}
@@ -131,9 +140,9 @@ export function Onboarding({
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           {at === 0 ? (
-            <SmallButton onClick={() => dialog.current?.close()}>Skip</SmallButton>
+            <Button variant="quiet" onClick={() => dialog.current?.close()}>Skip</Button>
           ) : (
-            <SmallButton onClick={() => go(at - 1)}>Back</SmallButton>
+            <Button variant="quiet" onClick={() => go(at - 1)}>Back</Button>
           )}
           {at < all.length - 1 ? (
             <Button onClick={() => go(at + 1)}>Next</Button>

@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import type { Place } from "@/lib/places";
-import { ErrorText, Field, inputClass, SmallButton } from "./ui";
+import { Button, ErrorText, Field, Input } from "./ui";
 
 export function PlaceSearch({
   label,
@@ -38,9 +38,9 @@ export function PlaceSearch({
     <div className="flex flex-col gap-2">
       <form onSubmit={submit} className="flex flex-col gap-2">
         <Field label={label}>
-          <input name="q" type="search" required maxLength={100} autoComplete="off" className={inputClass} />
+          <Input name="q" type="search" required maxLength={100} autoComplete="off" />
         </Field>
-        <SmallButton disabled={busy}>{busy ? "Searching…" : "Search"}</SmallButton>
+        <Button variant="secondary" disabled={busy}>{busy ? "Searching…" : "Search"}</Button>
       </form>
       <ErrorText>{message}</ErrorText>
       <ul className="flex flex-col gap-1">

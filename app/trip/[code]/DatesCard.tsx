@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Archie } from "@/components/Archie";
-import { Card, ErrorText, Field, inputClass, SmallButton } from "@/components/ui";
+import { Archie } from "@/components/brand/Archie";
+import { LockIcon } from "@/components/ui/icons/icons";
+import { Button, Card, ErrorText, Field, Heading, Input } from "@/components/ui";
 import type { TablesUpdate } from "@/lib/database.types";
 import { confirmAction } from "@/lib/confirm";
 import { addDays, localToday, showDate } from "@/lib/dates";
@@ -54,15 +55,15 @@ export function DatesCard({ me, trip, members, onChange }: TripData & { onChange
         <div className="flex items-center gap-4">
           <Archie mood="lead" className="w-20 shrink-0" />
           <div>
-            <h2 className="text-2xl font-semibold">{range}</h2>
+            <Heading>{range}</Heading>
             <p>Dates are locked in. The trip is deleted after {showDate(addDays(end!, 14))}.</p>
           </div>
         </div>
         <ErrorText>{error}</ErrorText>
         {isOrganizer && end! >= localToday() && (
-          <SmallButton disabled={busy} onClick={unlock}>
+          <Button variant="quiet" disabled={busy} onClick={unlock}>
             Unlock dates
-          </SmallButton>
+          </Button>
         )}
       </Card>
     );
@@ -70,32 +71,33 @@ export function DatesCard({ me, trip, members, onChange }: TripData & { onChange
   if (!isOrganizer)
     return (
       <Card>
-        <h2 className="text-2xl font-semibold">{range || "No dates yet"}</h2>
+        <Heading>{range || "No dates yet"}</Heading>
         <p>An organizer locks the dates once everyone has confirmed.</p>
       </Card>
     );
 
   return (
     <Card>
-      <h2 className="text-2xl font-semibold">Trip dates</h2>
+      <Heading>Trip dates</Heading>
       {/* keyed so another organizer's change replaces the form */}
       <form key={`${start}-${end}`} onSubmit={saveDates} className="flex flex-col gap-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Starts">
-            <input type="date" name="starts" defaultValue={start ?? ""} className={inputClass} />
+            <Input type="date" name="starts" defaultValue={start ?? ""} />
           </Field>
           <Field label="Ends">
-            <input type="date" name="ends" defaultValue={end ?? ""} className={inputClass} />
+            <Input type="date" name="ends" defaultValue={end ?? ""} />
           </Field>
         </div>
         <ErrorText>{error}</ErrorText>
-        <div className="flex flex-wrap gap-2">
-          <SmallButton disabled={busy}>Save dates</SmallButton>
+        <div className="flex flex-wrap items-center gap-3">
           {range && end >= localToday() && (
-            <SmallButton type="button" disabled={busy} onClick={lock}>
-              Lock in {range}
-            </SmallButton>
+            <Button type="button" disabled={busy} onClick={lock}>
+              <LockIcon />
+              Lock these dates
+            </Button>
           )}
+          <Button variant="secondary" disabled={busy}>Save dates</Button>
         </div>
       </form>
     </Card>

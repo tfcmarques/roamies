@@ -1,20 +1,20 @@
-import { Avatar, avatars } from "./Avatar";
-import { Field, inputClass, PinInput } from "./ui";
+import { Avatar, avatars } from "./brand/Avatar";
+import { Field, Input, PinInput } from "./ui";
 
 /** Form fields: memberName, avatar, pin */
 export function ProfileFields() {
   return (
     <>
       <Field label="Your name">
-        <input name="memberName" required maxLength={30} autoComplete="off" className={inputClass} />
+        <Input name="memberName" required maxLength={30} autoComplete="off" />
       </Field>
       <fieldset>
-        <legend className="mb-1 font-medium">Your avatar</legend>
-        <div className="flex flex-wrap gap-2">
+        <legend className="font-medium">Your avatar</legend>
+        <div className="flex flex-wrap gap-2 pt-2">
           {Object.keys(avatars).map((id, i) => (
             <label
               key={id}
-              className="cursor-pointer rounded-full border-4 border-transparent has-checked:border-coral has-focus-visible:outline-2"
+              className="cursor-pointer rounded-full border-4 border-transparent transition-colors hover:border-ink/30 has-checked:border-ink has-focus-visible:outline-4 has-focus-visible:outline-sunshine"
             >
               <input
                 type="radio"
@@ -29,7 +29,7 @@ export function ProfileFields() {
           ))}
         </div>
       </fieldset>
-      <Field label="Pick a 4-digit PIN (to get back in on another device)">
+      <Field label="A 4-digit PIN" hint="Gets you back in on another phone or laptop">
         <PinInput name="pin" />
       </Field>
     </>

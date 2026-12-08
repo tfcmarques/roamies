@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Archie } from "@/components/Archie";
+import { Archie } from "@/components/brand/Archie";
 import { Leg } from "@/components/Leg";
 import { RoadPiece } from "@/components/RoadPiece";
 import { SideTrip } from "@/components/SideTrip";
-import { Card, SmallButton } from "@/components/ui";
+import { Button, Card, Heading, Stop } from "@/components/ui";
 import { addDays, dayLabel, localToday, showDate, tripDay } from "@/lib/dates";
 import { pinIcons } from "@/lib/pins";
 import { mealLabels } from "@/lib/plan";
@@ -50,14 +50,14 @@ export function Roadmap({
         <div className="flex items-center gap-4">
           <Archie mood={today === "after" ? "wiggle" : "lead"} className="w-20 shrink-0" />
           <div>
-            <h2 className="text-2xl font-semibold">{headline(today, road.length)}</h2>
+            <Heading>{headline(today, road.length)}</Heading>
             <p>
               {showDate(trip.start_date!)} to {showDate(trip.end_date!)}. The trip is deleted after{" "}
               {showDate(addDays(trip.end_date!, 14))}.
             </p>
           </div>
         </div>
-        {onEdit && <SmallButton onClick={onEdit}>Edit days</SmallButton>}
+        {onEdit && <Button variant="secondary" onClick={onEdit}>Edit days</Button>}
       </Card>
 
       {!road.length && <p className="text-lg">No days were planned.</p>}
@@ -79,12 +79,9 @@ export function Roadmap({
                 // centers the 4rem milestone on the road
                 style={x > 50 ? { paddingRight: `calc(${100 - x}% - 2rem)` } : { paddingLeft: `calc(${x}% - 2rem)` }}
               >
-                <span
-                  className={`flex size-16 shrink-0 items-center justify-center rounded-full border-4 border-ink text-2xl font-bold ${isToday ? "outline-4 outline-offset-2 outline-coral" : ""}`}
-                  style={{ background: `var(${day.color})` }}
-                >
+                <Stop size="xl" color={`var(${day.color})`} current={isToday}>
                   {i + 1}
-                </span>
+                </Stop>
                 {isToday && (
                   <Archie
                     mood="lead"
@@ -93,34 +90,31 @@ export function Roadmap({
                   />
                 )}
                 <span className="min-w-0 rounded-2xl bg-cream px-2 py-1 font-medium">
-                  {isToday && <span className="block font-bold">Today</span>}
+                  {isToday && <span className="block font-semibold text-coral-dark">Today</span>}
                   {dayLabel(i, trip.start_date, trip.end_date)}
                   <span className="block text-sm">{places.join(", ") || "Free day"}</span>
                 </span>
               </button>
               {open && (
                 <div
-                  className="relative mt-3 flex flex-col gap-3 rounded-card border-4 bg-white p-4"
+                  className="relative mt-3 flex flex-col gap-1 rounded-3xl border-4 bg-white p-4"
                   style={{ borderColor: `var(${day.color})` }}
                 >
                   {!day.stops.length && <p>Nothing planned. Follow your nose, like Archie.</p>}
-                  <ol className="flex flex-col gap-2">
+                  <ol className="flex flex-col">
                     {day.stops.map((pin, n) => (
                       <li key={pin.id}>
                         <button
                           onClick={() => onShowPin(pin.id)}
-                          className="flex min-h-11 w-full items-center gap-3 rounded-2xl text-left"
+                          className="flex min-h-11 w-full items-center gap-3 rounded-2xl bg-cream p-2 pr-3 text-left transition-colors hover:bg-sunshine/40"
                         >
-                          <span
-                            className="flex size-9 shrink-0 items-center justify-center rounded-full border-2 border-ink font-semibold"
-                            style={{ background: `var(${day.color})` }}
-                          >
+                          <Stop color={`var(${day.color})`}>
                             {n + 1}
-                          </span>
+                          </Stop>
                           <span className="min-w-0 break-words">
-                            {pinIcons[pin.category]} <span className="font-medium underline">{pin.name}</span>
-                            {meals[n] && <span className="block text-sm">{meals[n]}</span>}
-                            {pin.note && <span className="block text-sm whitespace-pre-wrap">{pin.note}</span>}
+                            {pinIcons[pin.category]} <span className="font-medium">{pin.name}</span>
+                            {meals[n] && <span className="block text-sm text-ink/70">{meals[n]}</span>}
+                            {pin.note && <span className="block text-sm whitespace-pre-wrap text-ink/70">{pin.note}</span>}
                           </span>
                         </button>
                         {day.stops[n + 1] && <Leg from={pin} to={day.stops[n + 1]} />}
@@ -141,7 +135,7 @@ export function Roadmap({
 }
 
 function headline(today: number | "after", planned: number) {
-  if (today === "after") return "What a trip!";
+  if (today === "after") return "What a trip";
   if (today >= 0) return today < planned ? `Today is Day ${today + 1}` : "Nothing planned today";
-  return today === -1 ? "One more sleep!" : `${-today} days to go`;
+  return today === -1 ? "One more sleep" : `${-today} days to go`;
 }

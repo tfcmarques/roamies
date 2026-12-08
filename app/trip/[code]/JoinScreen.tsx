@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Archie } from "@/components/Archie";
-import { Avatar } from "@/components/Avatar";
+import { Archie } from "@/components/brand/Archie";
+import { Avatar, avatars } from "@/components/brand/Avatar";
 import { ProfileFields } from "@/components/ProfileFields";
-import { Button, Card, ErrorText, Field, inputClass, PinInput, SmallButton } from "@/components/ui";
+import { Button, Card, ErrorText, Field, Heading, Input, PinInput } from "@/components/ui";
 import { supabase } from "@/lib/supabase";
 import type { Preview } from "./TripScreen";
 
@@ -78,31 +78,47 @@ export function JoinScreen({
 
   return (
     <>
-      <Archie mood="wave" className="w-36" />
-      <h1 className="text-center text-4xl font-bold text-coral">{preview.name}</h1>
-      <p className="text-center text-lg text-balance">
-        Plan this trip together on Roamies: pin places, vote, and get a plan that fits everyone. No
-        account needed.
-      </p>
+      <Archie mood="wave" className="w-32" />
+      <div className="flex flex-col items-center gap-3 text-center">
+        <p className="font-medium text-ink/70">You&apos;re invited to</p>
+        <Heading as="h1" size="title">{preview.name}</Heading>
+        {preview.members.length > 0 && (
+          <p className="flex items-center gap-3">
+            <span aria-hidden className="flex -space-x-2 text-xl">
+              {preview.members.slice(0, 5).map((m) => (
+                <span
+                  key={m.id}
+                  className="flex size-9 items-center justify-center rounded-full border-2 border-ink bg-sunshine"
+                >
+                  {avatars[m.avatar] ?? "🙂"}
+                </span>
+              ))}
+            </span>
+            {preview.members.length} {preview.members.length === 1 ? "friend is" : "friends are"} planning
+          </p>
+        )}
+        <p className="text-lg text-balance">
+          Pin places, vote, and get a plan that fits everyone. No account needed.
+        </p>
+      </div>
 
       {member ? (
         <Card>
           <div className="flex items-center gap-3">
             <Avatar id={member.avatar} />
-            <h2 className="text-2xl font-semibold">Welcome back, {member.name}</h2>
+            <Heading>Sign in as {member.name}</Heading>
           </div>
           <form onSubmit={rejoin} className="flex flex-col gap-4">
             {hasCode ? (
               <>
                 <Field label="Reset code from an organizer">
-                  <input
+                  <Input
                     key="code"
                     name="secret"
                     required
                     maxLength={20}
                     autoComplete="off"
                     autoCapitalize="none"
-                    className={inputClass}
                   />
                 </Field>
                 <Field label="Your new 4-digit PIN">
@@ -117,24 +133,24 @@ export function JoinScreen({
             <ErrorText>{error}</ErrorText>
             <Button disabled={busy}>That&apos;s me</Button>
           </form>
-          <div className="flex flex-wrap gap-2">
-            <SmallButton onClick={() => setHasCode(!hasCode)}>
+          <div className="flex flex-wrap gap-x-4">
+            <Button variant="quiet" onClick={() => setHasCode(!hasCode)}>
               {hasCode ? "Use my PIN" : "I have a reset code"}
-            </SmallButton>
-            <SmallButton onClick={() => pick(null)}>Not {member.name}</SmallButton>
+            </Button>
+            <Button variant="quiet" onClick={() => pick(null)}>Not {member.name}</Button>
           </div>
-          {!hasCode && <p>Forgot it? Ask an organizer to reset your PIN.</p>}
+          {!hasCode && <p className="text-sm text-ink/70">Forgot it? Ask an organizer to reset your PIN</p>}
         </Card>
       ) : (
         <>
           <Card>
-            <h2 className="text-2xl font-semibold">Already in? Tap yourself</h2>
+            <Heading>Already in? Tap yourself</Heading>
             <ul className="flex flex-wrap gap-3">
               {preview.members.map((m) => (
                 <li key={m.id}>
                   <button
                     onClick={() => pick(m)}
-                    className="flex items-center gap-2 rounded-full bg-cream py-1 pr-5 pl-1 font-medium"
+                    className="flex items-center gap-2 rounded-full border-2 border-ink/10 bg-cream py-1 pr-5 pl-1 font-medium transition-colors hover:border-ink"
                   >
                     <Avatar id={m.avatar} />
                     {m.name}
@@ -144,7 +160,7 @@ export function JoinScreen({
             </ul>
           </Card>
           <Card>
-            <h2 className="text-2xl font-semibold">New here?</h2>
+            <Heading>New here?</Heading>
             {preview.joining_locked ? (
               <p>This trip is locked. Ask an organizer to unlock it so you can join.</p>
             ) : (
