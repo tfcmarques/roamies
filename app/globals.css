@@ -2,8 +2,6 @@
 @import "../theme/theme.css";
 @import "../theme/archie.css";
 @import "../theme/story.css";
-/* classes used only by the Storybook docs blocks */
-@source "../.storybook";
 
 /* Anchor links land below the sticky header on the homepage. */
 html {
