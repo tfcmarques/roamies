@@ -18,7 +18,7 @@ Share one link, pin places on a map with your friends, vote, and get a day-by-da
 </p>
 
 <p align="center">
-  <img src="docs/images/landing.jpg" alt="The Roamies landing page: a group chat where one budget worry was never sent, and Archie waving" width="800" />
+  <img src="docs/images/landing.jpg" alt="The Roamies landing page: the same trip planned in Roamies, with a pin flagged as over someone's budget, a cheaper pin with four votes, and Fits everyone" width="800" />
 </p>
 
 ---
@@ -29,6 +29,7 @@ Share one link, pin places on a map with your friends, vote, and get a day-by-da
 - [What it does](#what-it-does)
 - [A trip, step by step](#a-trip-step-by-step)
 - [Product decisions](#product-decisions)
+- [Design system](#design-system)
 - [Tech stack](#tech-stack)
 - [Run it locally](#run-it-locally)
 - [Check it](#check-it)
@@ -56,30 +57,31 @@ It's a personal, non-commercial project for a group of friends, and it's free to
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/map-and-pin.jpg" alt="The trip map with pins in Lisbon and a pin card showing a photo, price and votes" /></td>
-    <td width="50%"><img src="docs/images/plan.jpg" alt="Suggested days on the left with walking distances, the map on the right, and Archie celebrating that everyone voted" /></td>
+    <td width="50%"><img src="docs/images/map-and-pin.jpg" alt="The trip map with pins in Lisbon and a pin card showing a photo, its type, category and price, and who voted" /></td>
+    <td width="50%"><img src="docs/images/plan.jpg" alt="The plan editor: numbered stops for each day with walking distances, the map on the right, and a banner where Archie celebrates that everyone voted" /></td>
   </tr>
   <tr>
     <td><strong>A shared map.</strong> Pin places to see and eat as <em>Want</em>, <em>Wouldn't mind</em> or <em>Personal</em>. Photos and descriptions come from Wikimedia, and friends vote and comment.</td>
-    <td><strong>A plan from everyone's votes.</strong> Suggested days group pins by neighborhood and follow the shortest walk. Organizers drag things around; friends propose changes.</td>
+    <td><strong>A plan from everyone's votes.</strong> Suggested days group pins by neighborhood and follow the shortest walk. Organizers drag stops around; friends propose changes. The progress road on top shows where the group is: pin, vote, budget, dates, go.</td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/images/roadmap.jpg" alt="The roadmap: a winding road with Archie on today's day, and the map with that day's numbered route" /></td>
+    <td width="50%"><img src="docs/images/roadmap.jpg" alt="The roadmap: the progress road with every stage done, a winding road with Archie on today's day, and the map with that day's numbered route" /></td>
     <td width="50%">
       <p align="center">
-        <img src="docs/images/roadmap-phone.jpg" alt="The roadmap on a phone" width="45%" />
-        <img src="docs/images/budget-phone.jpg" alt="The budget tab on a phone, showing Fits everyone" width="45%" />
+        <img src="docs/images/roadmap-phone.jpg" alt="The roadmap on a phone, with the map on top and tabs at the bottom" width="45%" />
+        <img src="docs/images/budget-phone.jpg" alt="The budget tab on a phone, showing Fits everyone with Archie" width="45%" />
       </p>
     </td>
   </tr>
   <tr>
     <td><strong>A roadmap once the dates are locked.</strong> Archie stands on today. Each day's route is drawn in its own color, with distances and directions between stops.</td>
-    <td><strong>Built for phones too,</strong> including private budgets: everyone answers alone, and the group sees one status.</td>
+    <td><strong>Built for phones too,</strong> with the tabs at the bottom within thumb reach, and private budgets: everyone answers alone, and the group sees one status.</td>
   </tr>
 </table>
 
 | Feature | Details |
 | --- | --- |
+| **Trip progress** | A short road across the top of every trip: Pin, Vote, Budget, Dates, Go. Finished stages turn teal, and a line underneath says what's next, like "3 of 4 voted". |
 | **Trips without accounts** | One link per trip. Friends pick a name, an avatar and a 4-digit PIN for that trip only. The browser remembers them, the PIN works on another device, and the home page lists your trips. |
 | **Map and pins** | Cities, then pins with category, price and note. Place search, live updates for everyone, and Archie sniffing around empty cities. |
 | **Photos, descriptions, reviews, comments** | A photo and short description from Wikipedia when there's a match, up to 3 uploads by the pin's owner, a Google link to look up reviews, and friends' comments. |
@@ -89,11 +91,11 @@ It's a personal, non-commercial project for a group of friends, and it's free to
 | **Roadmap** | A winding road with Archie on today, a colored route per day, distances, walking times and directions links. |
 | **Roles** | *Roamers* pin, vote, comment and propose. *Roaming organizers* also edit days, decide proposals, lock dates, reset PINs and choose budget settings. |
 | **Cleanup** | Trips are deleted two weeks after their locked end date. Later visitors see a friendly "trip cleared" screen. |
-| **First-visit tour** | Six short steps with Archie, adapted to your role. A "?" button reopens it. |
+| **First-visit tour** | Six short steps with Archie, adapted to your role. The help button reopens it. |
 
 ## A trip, step by step
 
-1. **Start a trip.** Name it, pick a country, and decide whether to track budgets. Dates can wait.
+1. **Start a trip.** Name it, pick a country, and decide whether to track budgets. Dates can wait. On a laptop, a trip ticket fills in as you type.
 2. **Send the link.** Friends open it, pick a name and avatar, and choose a PIN.
 3. **Pin and vote.** Everyone adds what they'd love to do, votes on the rest and leaves comments.
 4. **Check the budget,** if it's on. Each person answers in private; the group sees whether the plan fits.
@@ -118,6 +120,37 @@ The full brief is in [docs/BRIEF.md](docs/BRIEF.md). These are the choices that 
 
 How these are enforced is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## Design system
+
+<p align="center">
+  <img src="docs/images/storybook.jpg" alt="Storybook: the Button page's usage rules, with live examples of do's and don'ts" width="800" />
+</p>
+
+The interface is built from a small set of shared components, documented in [Storybook](https://storybook.js.org). Each page shows the component's sizes and variants with live controls, and **usage rules**: do's and don'ts with a working example each.
+
+```bash
+npm run storybook
+```
+
+Then open http://localhost:6006.
+
+| Group | Components |
+| --- | --- |
+| **Foundations** | Colors, typography (Fredoka, a 4-step heading scale and 4 text sizes), spacing and shape, icons |
+| **Actions** | `Button` (primary, secondary, quiet in sm 44px, md 48px, lg 56px), `ButtonLink`, `IconButton` |
+| **Forms** | `Field` with hints, `Input`, `Select`, `Textarea`, `PinInput`, `Checkbox`, `Choice`, `ErrorText` |
+| **Content** | `Card` (plain, success, highlight), `Stop` (the numbered circle), `Badge`, `Chip` |
+| **Brand** | Archie in five moods, his face as the logo, and the animal avatars |
+
+A few rules hold everything together:
+
+- **Same size, same height.** Every button variant of one size shares its height, and inputs match `md`, so controls side by side line up.
+- **One main action per card.** Coral is for the one primary button; the rest are secondary or quiet.
+- **Color means something.** Teal is done or good, sunshine is picked or now, coral is the action. Surfaces stay white and cream.
+- **Readable coral.** White text on the bright coral only reads large and bold, so `sm` and `md` primary buttons use the deeper `coral-dark`.
+
+Colors and the font live in [theme/theme.css](theme/theme.css) and [theme/fonts.ts](theme/fonts.ts); change them there and nowhere else. Import components from `@/components/ui`, and restyle them only through their variants, never with one-off classes.
+
 ## Tech stack
 
 | Part | Choice |
@@ -128,7 +161,9 @@ How these are enforced is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 | Place search | [Photon](https://photon.komoot.io) |
 | Photos and descriptions | Wikipedia and Wikimedia Commons |
 | Drag and drop | [dnd-kit](https://dndkit.com) |
-| Mascot | Archie, drawn in code with CSS animations ([components/Archie.tsx](components/Archie.tsx)) |
+| Icons | Line icons from [Lucide](https://lucide.dev), copied in so there's no icon package |
+| Component docs | [Storybook](https://storybook.js.org) 11 with the docs and accessibility add-ons (development only) |
+| Mascot | Archie, drawn in code with CSS animations ([components/brand/Archie.tsx](components/brand/Archie.tsx)) |
 | Hosting | Vercel (Hobby plan) |
 
 There is no server code of our own: the browser talks to Supabase, and row level security plus database functions decide what each person may do.
@@ -156,12 +191,14 @@ npm run lint
 npm test
 npx supabase test db
 npm run build
+npm run build-storybook
 ```
 
 | Suite | Covers |
 | --- | --- |
 | `npm test` | The plain logic in `lib/`: day suggestions, walking order, distances, dates, Wikimedia matching, session recovery |
 | `npx supabase test db` | Every permission and privacy rule, PIN rate limits, budget status, plans and proposals, limits and the cleanup job. Each file rolls back, so local data is untouched. |
+| Storybook | Each story runs the accessibility checks, including color contrast, in the Accessibility panel. |
 
 After changing a migration, refresh the TypeScript types:
 
@@ -175,13 +212,18 @@ npx supabase gen types --lang typescript --local > lib/database.types.ts
 app/
   page.tsx               landing page and "Your trips"
   new/                   create a trip
-  trip/[code]/           everything inside a trip: join, map, plan, roadmap, budget, friends, tour
-components/              shared pieces: Archie, the map, place search, the road, distances
+  trip/[code]/           everything inside a trip: join, map, plan, roadmap, budget, friends, tour, progress
+components/
+  ui/                    the design system: actions, forms, content, typography, icons, foundations,
+                         each with its stories and usage rules
+  brand/                 Archie and the avatars
+  *.tsx                  app pieces: the map, place search, the road, distances, the homepage story
+.storybook/              Storybook setup and the do's and don'ts blocks
 lib/                     plain logic, each with a *.test.mjs next to it
 supabase/
   migrations/            the whole database: tables, row level security, functions, cleanup job
   tests/                 pgTAP tests for the database
-theme/                   colors, font and Archie's animations
+theme/                   colors, font, Archie's animations and the homepage story
 docs/                    product brief, architecture and screenshots
 ```
 
