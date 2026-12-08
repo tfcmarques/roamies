@@ -154,7 +154,6 @@ Then open http://localhost:3000. Local Supabase uses ports 55320 to 55329, so it
 
 ```bash
 npm run lint
-npx tsc --noEmit
 npm test
 npx supabase test db
 npm run build
