@@ -8,7 +8,6 @@
 Share one link, pin places on a map with your friends, vote, and get a day-by-day plan that works for the whole group.</p>
 
 <p align="center">
-  <a href="https://github.com/tfcmarques/roamies/actions/workflows/ci.yml"><img src="https://github.com/tfcmarques/roamies/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
   <img src="https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white" alt="Next.js 16" />
   <img src="https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white" alt="React 19" />
   <img src="https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white" alt="TypeScript 5" />
@@ -163,8 +162,6 @@ npm run build
 | --- | --- |
 | `npm test` | The plain logic in `lib/`: day suggestions, walking order, distances, dates, Wikimedia matching, session recovery |
 | `npx supabase test db` | Every permission and privacy rule, PIN rate limits, budget status, plans and proposals, limits and the cleanup job. Each file rolls back, so local data is untouched. |
-
-GitHub Actions runs all of these on every push and pull request ([.github/workflows/ci.yml](.github/workflows/ci.yml)).
 
 After changing a migration, refresh the TypeScript types:
 
