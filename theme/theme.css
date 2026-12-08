@@ -1,0 +1,31 @@
+/* All colors, radii and the font mapping live here. The typeface itself is loaded in fonts.ts. */
+@theme {
+  --color-coral: #e8553e; /* primary, buttons. White text on coral only large and bold (3.6:1) */
+  --color-sunshine: #ffc94a; /* highlights, use ink text */
+  --color-teal: #2ec4b6; /* success, "fits everyone", use ink text */
+  --color-cream: #fff6e5; /* background */
+  --color-ink: #2b2320; /* text */
+
+  --radius-card: 2rem;
+
+  --font-sans: var(--font-rounded), ui-rounded, system-ui, sans-serif;
+}
+
+/* One per day on the roadmap, taking turns. All light enough for ink text. */
+:root {
+  --route-1: #ff8a75;
+  --route-2: #2ec4b6;
+  --route-3: #ffc94a;
+  --route-4: #a78bfa;
+  --route-5: #5ab4f5;
+  --route-6: #9ccc65;
+}
+
+/* Archie */
+:root {
+  --archie-red: #d62839;
+  --archie-dark-red: #a81e2d;
+  --archie-shade: #efe4d4;
+  --archie-mouth: #7a1f2b;
+  --archie-tongue: #ff8a8a;
+}
