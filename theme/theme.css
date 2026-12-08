@@ -1,6 +1,7 @@
 /* All colors, radii and the font mapping live here. The typeface itself is loaded in fonts.ts. */
 @theme {
   --color-coral: #e8553e; /* primary, buttons. White text on coral only large and bold (3.6:1) */
+  --color-coral-dark: #c9432e; /* hover on coral buttons */
   --color-sunshine: #ffc94a; /* highlights, use ink text */
   --color-teal: #2ec4b6; /* success, "fits everyone", use ink text */
   --color-cream: #fff6e5; /* background */

@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 
 // Large and bold on purpose: white on coral is only readable at this size.
 export const buttonClass =
-  "rounded-full bg-coral px-7 py-3 text-xl font-bold text-white disabled:opacity-60";
+  "rounded-full bg-coral px-7 py-3 text-xl font-bold text-white transition-colors hover:bg-coral-dark disabled:opacity-60";
 
 export function Button(props: ComponentProps<"button">) {
   return <button {...props} className={buttonClass} />;

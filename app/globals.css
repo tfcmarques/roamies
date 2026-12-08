@@ -2,6 +2,11 @@
 @import "../theme/theme.css";
 @import "../theme/archie.css";
 
+/* Anchor links land below the sticky header on the homepage. */
+html {
+  scroll-padding-top: 5rem;
+}
+
 /* Map markers are plain DOM nodes; the 44px size is the touch target. */
 .pin {
   width: 44px;
