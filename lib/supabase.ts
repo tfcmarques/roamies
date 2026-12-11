@@ -6,7 +6,12 @@ const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 if (!url || !key) throw new Error("Missing Supabase env vars, see .env.example");
 
 // Browser only: the session in localStorage is the "remember this browser" key.
-export const supabase = createClient<Database>(url, key);
+// A local stack goes through the same-origin proxy in next.config.ts, so it also works over ngrok.
+const isLocal = /^http:\/\/(127\.0\.0\.1|localhost)[:/]/.test(url);
+export const supabase = createClient<Database>(
+  isLocal && typeof window !== "undefined" ? `${window.location.origin}/supabase` : url,
+  key,
+);
 
 let session: Promise<void> | null = null;
 
