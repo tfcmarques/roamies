@@ -20,7 +20,7 @@ Today, group trips get planned in a chaotic group chat. The loudest person decid
 
 There are no accounts. Each trip is a session at its own link, like `roamies.com/trip/XYZ123`, and every friend makes a profile for that trip only.
 
-1. **Join:** open the invite link, pick a name, an avatar and a 4-digit PIN. The browser keeps a hidden "remember me" key.
+1. **Join:** open the invite link, pick a name, one of 20 avatars and a 4-digit PIN. Each avatar is taken once per trip, so a trip fits 20 friends. The browser keeps a hidden "remember me" key.
 2. **Same device:** open the link and you're already in.
 3. **New device or cleared browser:** open the link, tap your avatar ("That's me"), enter your PIN. Wrong guesses are rate-limited.
 4. **Forgot PIN:** the organizer resets it from the member list. The reset gives a one-time code, signs that friend out everywhere and erases their budget, so nobody can use a reset to read it.

@@ -1,8 +1,17 @@
+"use client";
+
+import { useState } from "react";
 import { Avatar, avatars } from "./brand/Avatar";
 import { Field, Input, PinInput } from "./ui";
 
-/** Form fields: memberName, avatar, pin */
-export function ProfileFields() {
+const firstShown = 5;
+
+/** Form fields: memberName, avatar, pin. Avatars already taken in the trip aren't offered. */
+export function ProfileFields({ taken = [] }: { taken?: string[] }) {
+  const [showAll, setShowAll] = useState(false);
+  const free = Object.keys(avatars).filter((id) => !taken.includes(id));
+  const hidden = showAll ? 0 : Math.max(free.length - firstShown, 0);
+
   return (
     <>
       <Field label="Your name">
@@ -11,7 +20,7 @@ export function ProfileFields() {
       <fieldset>
         <legend className="font-medium">Your avatar</legend>
         <div className="flex flex-wrap gap-2 pt-2">
-          {Object.keys(avatars).map((id, i) => (
+          {free.slice(0, free.length - hidden).map((id, i) => (
             <label
               key={id}
               className="cursor-pointer rounded-full border-4 border-transparent transition-colors hover:border-ink/30 has-checked:border-ink has-focus-visible:outline-4 has-focus-visible:outline-sunshine"
@@ -21,12 +30,25 @@ export function ProfileFields() {
                 name="avatar"
                 value={id}
                 aria-label={id}
+                required
                 defaultChecked={i === 0}
+                // the "more" button is gone once pressed, so keyboard focus moves to the first new one
+                autoFocus={showAll && i === firstShown}
                 className="sr-only"
               />
               <Avatar id={id} />
             </label>
           ))}
+          {hidden > 0 && (
+            <button
+              type="button"
+              aria-label={`Show ${hidden} more avatars`}
+              onClick={() => setShowAll(true)}
+              className="flex size-16 items-center justify-center rounded-full border-2 border-ink bg-white text-lg font-semibold transition-colors hover:bg-cream focus-visible:outline-4 focus-visible:outline-sunshine"
+            >
+              +{hidden}
+            </button>
+          )}
         </div>
       </fieldset>
       <Field label="A 4-digit PIN" hint="Gets you back in on another phone or laptop">

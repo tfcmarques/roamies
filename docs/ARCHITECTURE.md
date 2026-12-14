@@ -27,7 +27,7 @@ All trip data hangs off `trips` and goes when a trip is deleted. Composite forei
 | Table | Holds | Who can change it |
 | --- | --- | --- |
 | `trips` | name, country, currency, dates and lock, budget mode and switch, joining lock | organizers (code and currency never) |
-| `members` | name, avatar, role | own name and avatar; roles only through `promote_member` |
+| `members` | name and avatar (each unique in the trip), role | own name and avatar; roles only through `promote_member` |
 | `cities` | the trip's cities | any member adds; the adder or an organizer removes an empty one |
 | `pins` | places, with type, category, price, note and the Wikimedia result | the pin's owner only |
 | `votes` | one per member per group pin | your own |

@@ -1,3 +1,4 @@
+/** One per friend in a trip, so this is also how many friends fit. */
 export const avatars: Record<string, string> = {
   fox: "🦊",
   panda: "🐼",
@@ -7,6 +8,18 @@ export const avatars: Record<string, string> = {
   koala: "🐨",
   tiger: "🐯",
   penguin: "🐧",
+  dog: "🐶",
+  rabbit: "🐰",
+  bear: "🐻",
+  lion: "🦁",
+  monkey: "🐵",
+  pig: "🐷",
+  chick: "🐥",
+  octopus: "🐙",
+  turtle: "🐢",
+  unicorn: "🦄",
+  raccoon: "🦝",
+  hedgehog: "🦔",
 };
 
 export function Avatar({ id }: { id: string }) {

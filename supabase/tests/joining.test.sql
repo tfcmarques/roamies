@@ -46,8 +46,10 @@ select is(trip_preview((select v from t where k = 'code')) ->> 'me', null, 'not 
 select is(trip_preview((select v from t where k = 'code')) #>> '{members,0,name}', 'Ana', 'preview lists members');
 select ok(not (trip_preview((select v from t where k = 'code'))::text ~* 'pin|hash|budget'), 'preview leaks no secrets');
 select throws_ok($$select join_trip((select v from t where k = 'code'), 'ana', 'cat', '2222')$$, '23505', null, 'names are unique');
+select throws_like($$select join_trip((select v from t where k = 'code'), 'Ben', 'fox', '2222')$$, '%members_avatar_per_trip%', 'avatars are unique in a trip');
 insert into t values ('ben', join_trip((select v from t where k = 'code'), 'Ben', 'cat', '2222'));
 select is(join_trip((select v from t where k = 'code'), 'Ben again', 'cat', '3333')::text, (select v from t where k = 'ben'), 'joining twice returns the same member');
+select throws_ok($$update members set avatar = 'fox' where name = 'Ben'$$, '23505', null, 'nor can one be taken by editing');
 select is((select role::text from members where name = 'Ben'), 'roamer', 'joiners are Roamers');
 insert into budgets (member_id, trip_id, private_max)
   select id, trip_id, 1000 from members where name = 'Ben';

@@ -42,8 +42,12 @@ export function JoinScreen({
       pin: String(form.get("pin")),
     });
     if (!error) return onJoined();
+    const avatarTaken = error.message.includes("members_avatar_per_trip");
+    // fetches who joined in the meantime, so the picker drops their avatars
+    if (avatarTaken) await onJoined();
     setBusy(false);
-    if (error.code === "23505") setError("Someone here already has that name. Pick another.");
+    if (avatarTaken) setError("Someone just took that avatar. Pick another.");
+    else if (error.code === "23505") setError("Someone here already has that name. Pick another.");
     else if (error.message === "joining_locked") setError("An organizer just locked this trip.");
     else if (error.message === "limit_reached") setError("This trip is full.");
     else setError("That didn't work. Check your connection and try again.");
@@ -163,9 +167,11 @@ export function JoinScreen({
             <Heading>New here?</Heading>
             {preview.joining_locked ? (
               <p>This trip is locked. Ask an organizer to unlock it so you can join.</p>
+            ) : preview.members.length >= Object.keys(avatars).length ? (
+              <p>This trip is full.</p>
             ) : (
               <form onSubmit={join} className="flex flex-col gap-4">
-                <ProfileFields />
+                <ProfileFields taken={preview.members.map((m) => m.avatar)} />
                 <ErrorText>{error}</ErrorText>
                 <Button disabled={busy}>Join the trip</Button>
               </form>

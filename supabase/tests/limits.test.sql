@@ -40,7 +40,7 @@ select throws_ok($$select create_trip('T', 'PT', 'EUR', 'A', 'fox', '1111')$$, '
 select throws_ok($$update trips set name = 'x'$$, '42501', null, 'trip names are not editable');
 
 reset role;
-select throws_ok($$insert into members (trip_id, name, avatar) select 'f0000000-0000-0000-0000-000000000002', 'm' || g, 'fox' from generate_series(1, 50) g$$,
+select throws_ok($$insert into members (trip_id, name, avatar) select 'f0000000-0000-0000-0000-000000000002', 'm' || g, 'a' || g from generate_series(1, 50) g$$,
   'P0001', 'limit_reached', 'at most 50 members');
 
 select * from finish();
