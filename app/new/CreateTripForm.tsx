@@ -61,71 +61,69 @@ export function CreateTripForm({
   }
 
   return (
-    <main className="mx-auto grid max-w-5xl items-start gap-10 px-4 py-6 lg:grid-cols-[1fr_22rem] lg:gap-12 lg:py-10">
-      <div className="flex flex-col gap-6">
-        <header className="flex items-center gap-4">
-          <Link href="/" aria-label="Roamies home">
-            <ArchieIcon className="size-12" />
-          </Link>
-          <Heading as="h1" size="title">Start a trip</Heading>
-        </header>
-        <form
-          onSubmit={submit}
-          onInput={(e) => setDraft(Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>)}
-          className="flex flex-col gap-6"
-        >
-          <Card>
-            <StepTitle number={1}>The trip</StepTitle>
-            <Field label="Trip name">
-              <Input name="tripName" required maxLength={80} autoComplete="off" />
-            </Field>
-            <div className="grid items-end gap-4 sm:grid-cols-[2fr_1fr]">
-              <Field label="Country">
-                <Select name="country" required defaultValue="">
-                  <option value="" disabled>
-                    Pick a country
+    <main className="mx-auto grid max-w-5xl items-start gap-6 px-4 py-6 lg:grid-cols-[1fr_22rem] lg:gap-x-12 lg:py-10">
+      <header className="flex items-center gap-4 lg:col-span-full">
+        <Link href="/" aria-label="Roamies home">
+          <ArchieIcon className="size-12" />
+        </Link>
+        <Heading as="h1" size="title">Start a trip</Heading>
+      </header>
+      <form
+        onSubmit={submit}
+        onInput={(e) => setDraft(Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>)}
+        className="flex flex-col gap-6"
+      >
+        <Card>
+          <StepTitle number={1}>The trip</StepTitle>
+          <Field label="Trip name">
+            <Input name="tripName" required maxLength={80} autoComplete="off" />
+          </Field>
+          <div className="grid items-end gap-4 sm:grid-cols-[2fr_1fr]">
+            <Field label="Country">
+              <Select name="country" required defaultValue="">
+                <option value="" disabled>
+                  Pick a country
+                </option>
+                {countries.map(({ code, name }) => (
+                  <option key={code} value={code}>
+                    {name}
                   </option>
-                  {countries.map(({ code, name }) => (
-                    <option key={code} value={code}>
-                      {name}
-                    </option>
-                  ))}
-                </Select>
-              </Field>
-              <Field label="Currency" hint="Can't change later">
-                <Select name="currency" defaultValue="EUR">
-                  {currencies.map((code) => (
-                    <option key={code}>{code}</option>
-                  ))}
-                </Select>
-              </Field>
-            </div>
-            <div className="grid items-end gap-4 sm:grid-cols-2">
-              <Field label="Starts" hint="Optional, dates can wait">
-                <Input type="date" name="starts" />
-              </Field>
-              <Field label="Ends" hint="Optional">
-                <Input type="date" name="ends" />
-              </Field>
-            </div>
-            <Choice
-              name="budgets"
-              legend="Keep an eye on spending budgets?"
-              hint="Sights, food and tickets, not flights or hotels. You can change this later"
-              options={{ yes: "Yes", no: "No" }}
-              required
-            />
-          </Card>
-          <Card>
-            <StepTitle number={2}>You</StepTitle>
-            <ProfileFields />
-          </Card>
-          <ErrorText>{error}</ErrorText>
-          <div className="self-start">
-            <Button disabled={busy}>Create trip</Button>
+                ))}
+              </Select>
+            </Field>
+            <Field label="Currency" hint="Can't change later">
+              <Select name="currency" defaultValue="EUR">
+                {currencies.map((code) => (
+                  <option key={code}>{code}</option>
+                ))}
+              </Select>
+            </Field>
           </div>
-        </form>
-      </div>
+          <div className="grid items-end gap-4 sm:grid-cols-2">
+            <Field label="Starts" hint="Optional, dates can wait">
+              <Input type="date" name="starts" />
+            </Field>
+            <Field label="Ends" hint="Optional">
+              <Input type="date" name="ends" />
+            </Field>
+          </div>
+          <Choice
+            name="budgets"
+            legend="Keep an eye on spending budgets?"
+            hint="Sights, food and tickets, not flights or hotels. You can change this later"
+            options={{ yes: "Yes", no: "No" }}
+            required
+          />
+        </Card>
+        <Card>
+          <StepTitle number={2}>You</StepTitle>
+          <ProfileFields />
+        </Card>
+        <ErrorText>{error}</ErrorText>
+        <div className="self-start">
+          <Button disabled={busy}>Create trip</Button>
+        </div>
+      </form>
       <aside className="hidden lg:sticky lg:top-10 lg:block">
         <Ticket draft={draft} country={countries.find((c) => c.code === draft.country)?.name} />
       </aside>
