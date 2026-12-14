@@ -23,6 +23,18 @@
   --route-6: #9ccc65;
 }
 
+/* The map. Quiet enough that pins and routes stand out. */
+:root {
+  --map-water: #a5e3dd;
+  --map-water-text: #17695f;
+  --map-park: #d3e9b4;
+  --map-sand: #ffe7a8;
+  --map-building: #fbe5c6;
+  --map-road: #ffffff;
+  --map-road-main: #ffdf94;
+  --map-road-edge: #ecd3ac;
+}
+
 /* Archie */
 :root {
   --archie-red: #d62839;

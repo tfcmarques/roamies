@@ -31,6 +31,15 @@ export const SelectBox: Story = {
   },
 };
 
+export const CompactSelect: Story = {
+  render: () => (
+    <Select compact aria-label="How to get there" defaultValue="By car">
+      <option>By car</option>
+      <option>On foot</option>
+    </Select>
+  ),
+};
+
 export const TextArea: Story = { args: { label: "Note", hint: "Optional", children: <Textarea rows={3} /> } };
 
 export const Pin: Story = { args: { label: "A 4-digit PIN", hint: "Gets you back in on another phone or laptop", children: <PinInput name="pin" /> } };

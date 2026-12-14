@@ -92,7 +92,9 @@ Suggestions come from simple rules in the browser, with no paid AI:
 3. Fill each day with about 4–5 stops, putting food pins in lunch and dinner slots.
 4. Show personal pins next to the nearest day as optional side trips.
 
-Once the dates are locked, the plan becomes the **Roadmap**: a winding road with a milestone per day, next to a map with each day's route in its own color. Archie stands on today, which opens by itself; tapping any day shows its stops in order and zooms the map to them. It covers wayfinding only, never costs. Organizers can still edit the days from there.
+Once the dates are locked, the plan becomes the **Roadmap**: a winding road with a milestone per day, next to a map with each day's route in its own color. Archie stands on today, which opens by itself; tapping any day shows its stops in order and zooms the map to them. Between two stops it shows how the group travels, the distance and the time, with a link to directions. It covers wayfinding only, never costs. Organizers can still edit the days from there.
+
+Stops are connected **by car** unless an organizer picks on foot, by bike or transit for that connection, while planning or on the Roadmap. Car, foot and bike follow real streets on the map. Transit is a dashed straight line, with its timetable behind the directions link, because no free service fits this project.
 
 ## Style and Archie
 
@@ -125,7 +127,7 @@ Roamies is a web app (no app stores) that works equally well on phone and laptop
 | Framework | Next.js | One dynamic route per trip (`/trip/[code]`); made by Vercel |
 | Hosting | Vercel, Hobby plan | Free for personal, non-commercial use ([plan details](https://vercel.com/docs/plans/hobby)); deploys from GitHub on every push |
 | Data and sign-in | Supabase | Database for trips, pins and votes; anonymous sign-in handles "remember this browser"; live updates when friends add pins |
-| Map | MapLibre on OpenFreeMap tiles (OpenStreetMap data); place search by Photon | No Google Maps bill; both free without a key, neither promises uptime |
+| Map | MapLibre on OpenFreeMap tiles (OpenStreetMap data); place search by Photon; routes by FOSSGIS's OpenStreetMap router | No Google Maps bill; all free without a key, none promises uptime |
 | Photos and descriptions | Wikimedia Commons and Wikipedia | Free without a key; photos need their credit shown |
 
 If Roamies ever makes money, Vercel requires moving to a paid plan.

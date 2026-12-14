@@ -1,20 +1,22 @@
 import type { ComponentProps, ReactNode } from "react";
 import { chipStyles } from "../content/Content";
 
-// Every control is 48px tall with the same border, radius and yellow focus ring.
+// Every control is 48px tall (compact: 44px) with the same border, radius and yellow focus ring.
 const control =
-  "w-full rounded-2xl border-2 border-ink/40 bg-white px-4 text-lg text-ink transition-colors hover:border-ink/70 focus:border-ink focus:outline-4 focus:outline-sunshine disabled:opacity-60";
+  "rounded-2xl border-2 border-ink/40 bg-white text-ink transition-colors hover:border-ink/70 focus:border-ink focus:outline-4 focus:outline-sunshine disabled:opacity-60";
+const full = `${control} w-full px-4 text-lg`;
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
-  return <input {...props} className={`${control} min-h-12 ${className ?? ""}`} />;
+  return <input {...props} className={`${full} min-h-12 ${className ?? ""}`} />;
 }
 
-export function Select(props: ComponentProps<"select">) {
-  return <select {...props} className={`${control} min-h-12`} />;
+/** compact: as wide as its options, for a setting inside a line of text. */
+export function Select({ compact, ...props }: ComponentProps<"select"> & { compact?: boolean }) {
+  return <select {...props} className={compact ? `${control} min-h-11 px-2 text-base` : `${full} min-h-12`} />;
 }
 
 export function Textarea(props: ComponentProps<"textarea">) {
-  return <textarea {...props} className={`${control} py-2`} />;
+  return <textarea {...props} className={`${full} py-2`} />;
 }
 
 /** A label above its control, with an optional hint for what's worth knowing. */

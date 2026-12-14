@@ -6,6 +6,7 @@ import { PlaceSearch } from "@/components/PlaceSearch";
 import { Button, Checkbox, Choice, ErrorText, Field, Heading, Input, Select, Textarea } from "@/components/ui";
 import type { Enums, Tables } from "@/lib/database.types";
 import { pinCategories, pinTypes } from "@/lib/pins";
+import type { MapPlace } from "@/lib/mapStyle";
 import { nearest, searchPlaces } from "@/lib/places";
 import { supabase } from "@/lib/supabase";
 import { nothingFound } from "@/lib/wiki";
@@ -17,6 +18,7 @@ export function PinForm({
   focus,
   pin,
   at,
+  place,
   onMove,
   onDone,
 }: {
@@ -28,10 +30,17 @@ export function PinForm({
   pin?: Tables<"pins">;
   /** Where the pin goes, once a place was searched or the map was tapped. */
   at: Point | null;
+  /** The last named place tapped on the map; fills in a new pin. */
+  place?: MapPlace;
   onMove: (point: Point) => void;
   onDone: (id?: string) => Promise<void>;
 }) {
-  const [name, setName] = useState(pin?.name ?? "");
+  const [name, setName] = useState(pin?.name ?? place?.name ?? "");
+  const [filledFrom, setFilledFrom] = useState(place);
+  if (place !== filledFrom) {
+    setFilledFrom(place);
+    if (place && !pin) setName(place.name);
+  }
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const asksSplurge = trip.budgets_on && trip.budget_mode === "core_plus_extras";
@@ -76,7 +85,7 @@ export function PinForm({
     <div className="flex flex-col gap-4">
       <Heading>{pin ? "Edit pin" : "New pin"}</Heading>
       <PlaceSearch
-        label={pin ? "Move it: search, or tap the map" : "Search a place, or tap the map"}
+        label={pin ? "Move it: search, or tap the map" : "Tap a place on the map, or search"}
         search={(q) => searchPlaces(q, trip.country_code, focus)}
         onPick={(place) => {
           if (!pin) setName(place.name.slice(0, 120));
@@ -95,7 +104,14 @@ export function PinForm({
             />
           </Field>
           <Choice name="type" legend="How much do you want it?" options={pinTypes} selected={pin?.type ?? "want"} />
-          <Choice name="category" legend="See or eat?" options={pinCategories} selected={pin?.category ?? "see"} />
+          {/* keyed so a newly tapped place re-suggests its category */}
+          <Choice
+            key={`${place?.name} ${place?.category}`}
+            name="category"
+            legend="See or eat?"
+            options={pinCategories}
+            selected={pin?.category ?? place?.category ?? "see"}
+          />
           <Field label="City">
             {/* keyed so a new location re-suggests the nearest city */}
             <Select key={suggestedCity} name="city" defaultValue={suggestedCity ?? undefined}>

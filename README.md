@@ -83,12 +83,12 @@ It's a personal, non-commercial project for a group of friends, and it's free to
 | --- | --- |
 | **Trip progress** | A short road across the top of every trip: Pin, Vote, Budget, Dates, Go. Finished stages turn teal, and a line underneath says what's next, like "3 of 4 voted". |
 | **Trips without accounts** | One link per trip. Friends pick a name, an avatar and a 4-digit PIN for that trip only. The browser remembers them, the PIN works on another device, and the home page lists your trips. |
-| **Map and pins** | Cities, then pins with category, price and note. Place search, live updates for everyone, and Archie sniffing around empty cities. |
+| **Map and pins** | Cities, then pins with category, price and note. Tap a place on the map to fill one in, or search; live updates for everyone, and Archie sniffing around empty cities. |
 | **Photos, descriptions, reviews, comments** | A photo and short description from Wikipedia when there's a match, up to 3 uploads by the pin's owner, a Google link to look up reviews, and friends' comments. |
 | **Voting** | One vote per person per pin. Archie wiggles when everyone has voted. |
 | **Optional budgets** | Three modes: private maximum, organizer proposes, or shared core plus optional splurges. Budgets cover spending during the trip, not flights or hotels. |
 | **Days** | Rule-based suggestions, drag and drop for organizers, proposals for everyone else, and side trips shown next to the nearest day. |
-| **Roadmap** | A winding road with Archie on today, a colored route per day, distances, walking times and directions links. |
+| **Roadmap** | A winding road with Archie on today, a colored route per day along real streets, and distances, times and directions links between stops. Organizers pick car, foot, bike or transit for each connection. |
 | **Roles** | *Roamers* pin, vote, comment and propose. *Roaming organizers* also edit days, decide proposals, lock dates, reset PINs and choose budget settings. |
 | **Cleanup** | Trips are deleted two weeks after their locked end date. Later visitors see a friendly "trip cleared" screen. |
 | **First-visit tour** | Six short steps with Archie, adapted to your role. The help button reopens it. |
@@ -113,7 +113,7 @@ The full brief is in [docs/BRIEF.md](docs/BRIEF.md). These are the choices that 
 | **No accounts, just a link and a PIN** | Nobody signs up to join a friend's trip. | Lose the link and you need a friend to resend it. Clearing the browser means entering your PIN again. |
 | **No "don't want" votes** | Rejecting a friend's pick in public creates friction; low votes do the same job quietly. | Unpopular pins stay visible until their owner removes them. |
 | **Budgets show one status, not a range** | A range's upper end is the lowest budget, which points at someone. | Less detail for planning. In a trip of two, the status can still hint at the other person's answer, and the app says so. |
-| **Rules, not AI, for suggestions** | Free, predictable and easy to explain. | Distances are straight lines, and stops are grouped by distance, not opening hours. |
+| **Rules, not AI, for suggestions** | Free, predictable and easy to explain. | Suggestions group stops by straight-line distance, not travel time or opening hours. |
 | **Dates lock the plan** | A clear moment when planning ends and the trip begins. | Organizers must unlock to accept new pins; after the trip ends, it can't be unlocked. |
 | **Deletion two weeks after the trip** | Keeps budgets, photos and names from piling up. | Nothing is kept: save any photos you want before then. |
 | **The database decides, not the screens** | Every rule holds even against a modified browser. | More logic lives in SQL, so it's covered by database tests. |
@@ -159,6 +159,7 @@ Colors and the font live in [theme/theme.css](theme/theme.css) and [theme/fonts.
 | Data, sign-in, live updates | [Supabase](https://supabase.com): Postgres with row level security, anonymous sign-in, Realtime and `pg_cron` |
 | Map | [MapLibre GL](https://maplibre.org) on [OpenFreeMap](https://openfreemap.org) tiles (OpenStreetMap data) |
 | Place search | [Photon](https://photon.komoot.io) |
+| Routes | [FOSSGIS's OpenStreetMap router](https://routing.openstreetmap.de/about.html) |
 | Photos and descriptions | Wikipedia and Wikimedia Commons |
 | Drag and drop | [dnd-kit](https://dndkit.com) |
 | Icons | Line icons from [Lucide](https://lucide.dev), copied in so there's no icon package |
@@ -244,7 +245,7 @@ Free Supabase projects pause after about a quiet week. The cleanup job pauses wi
 ## Privacy, limits and costs
 
 - **What stays in the trip:** names, PINs (hashed), budgets, comments and uploaded photos. Uploads are shrunk in the browser, which also strips their location data.
-- **What outside services see:** the map area (OpenFreeMap), search text (Photon), a pin's name and location (Wikimedia), and a place name or two locations when someone taps a reviews or directions link (Google).
+- **What outside services see:** the map area (OpenFreeMap), search text (Photon), the planned stops' locations (FOSSGIS), a pin's name and location (Wikimedia), and a place name or two locations when someone taps a reviews or directions link (Google).
 - **Limits:** a browser can create up to 20 trips. A trip holds up to 50 members, 50 cities, 500 pins, 100 days and 100 uploaded photos.
 - **Costs:** every service used has a free tier or needs no account. The free Supabase database is 500 MB; a trip full of uploaded photos takes about 40 MB.
 

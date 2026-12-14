@@ -9,6 +9,7 @@ import { LockIcon, PlusIcon } from "@/components/ui/icons/icons";
 import { Button, Chip, ErrorText } from "@/components/ui";
 import { confirmAction } from "@/lib/confirm";
 import { voters } from "@/lib/pins";
+import type { MapPlace } from "@/lib/mapStyle";
 import { countryBounds, searchCities, type Bounds, type Place } from "@/lib/places";
 import { boundsOf } from "@/lib/roadmap";
 import { supabase } from "@/lib/supabase";
@@ -26,7 +27,7 @@ export type RoadmapView = {
 export type Panel =
   | { kind: "city" }
   | { kind: "pin"; id: string }
-  | { kind: "form"; id?: string; at: Point | null }
+  | { kind: "form"; id?: string; at: Point | null; place?: MapPlace }
   | null;
 
 export function MapScreen({
@@ -36,12 +37,15 @@ export function MapScreen({
   cities,
   pins,
   status,
+  routes,
   roadmap,
   openPanel,
   onPanel: setPanel,
   onChange,
 }: TripData & {
-  /** Shows the locked plan's routes instead of every pin. */
+  /** The plan's connections, drawn under the pins. */
+  routes: Route[];
+  /** Shows the locked plan's stops instead of every pin. */
   roadmap?: RoadmapView;
   openPanel: Panel;
   onPanel: (panel: Panel) => void;
@@ -132,13 +136,14 @@ export function MapScreen({
       <LazyMap
         pins={roadmap?.pins ?? pins}
         labels={roadmap?.labels}
-        routes={roadmap?.routes}
+        routes={routes}
         target={roadmap ? roadmap.target : target}
         draft={panel?.kind === "form" ? panel.at : null}
         selectedId={panel?.kind === "pin" ? panel.id : null}
-        onTap={(at) => {
-          if (panel?.kind === "form") setPanel({ ...panel, at });
+        onTap={(at, place) => {
+          if (panel?.kind === "form") setPanel({ ...panel, at, place: place ?? panel.place });
           else if (panel?.kind === "pin") show(null);
+          else if (place && !panel && !roadmap && open && cities.length) show({ kind: "form", at, place });
         }}
         onPin={(id) => panel?.kind !== "form" && show({ kind: "pin", id })}
       />
@@ -248,6 +253,7 @@ export function MapScreen({
               focus={city}
               pin={pin}
               at={panel.at}
+              place={panel.place}
               onMove={({ lat, lng }) => setPanel({ ...panel, at: { lat, lng } })}
               onDone={async (id) => {
                 if (id) await onChange();

@@ -31,6 +31,7 @@ import { dayLabel, tripLength } from "@/lib/dates";
 import { pinIcons, voteCount, type Pin } from "@/lib/pins";
 import { mealLabels, positionBetween } from "@/lib/plan";
 import { routeColor } from "@/lib/roadmap";
+import { legKey, type LegFound } from "@/lib/route";
 import { byPriority, sideTrips, suggestDays } from "@/lib/suggest";
 import { supabase } from "@/lib/supabase";
 import { DatesCard } from "./DatesCard";
@@ -45,9 +46,9 @@ type Layout = Record<string, string[]>;
 const failed = "That didn't save. Check your connection and try again.";
 
 export function PlanScreen(
-  props: TripData & { onShowPin: (id: string) => void; onChange: () => Promise<void> },
+  props: TripData & { legs: Map<string, LegFound>; onShowPin: (id: string) => void; onChange: () => Promise<void> },
 ) {
-  const { me, trip, members, cities, pins, days, stops, proposals, onShowPin, onChange } = props;
+  const { me, trip, members, cities, pins, days, stops, proposals, legs, onShowPin, onChange } = props;
   const [preview, setPreview] = useState<string[][] | null>(null);
   const [layout, setLayout] = useState<Layout | null>(null);
   const [busy, setBusy] = useState(false);
@@ -305,6 +306,7 @@ export function PlanScreen(
                     const stop = stopById.get(id)!;
                     const pin = pinById.get(stop.pin_id);
                     if (!pin) return null;
+                    const next = pinById.get(stopById.get(shown[day.id][at + 1])?.pin_id ?? "");
                     return (
                       <StopItem
                         key={id}
@@ -315,7 +317,18 @@ export function PlanScreen(
                         color={`var(${routeColor(i)})`}
                         draggable={isOrganizer}
                         onShow={() => onShowPin(pin.id)}
-                        next={pinById.get(stopById.get(shown[day.id][at + 1])?.pin_id ?? "")}
+                        leg={
+                          next && (
+                            <Leg
+                              stopId={id}
+                              from={pin}
+                              to={next}
+                              travel={stop.travel}
+                              found={legs.get(legKey(pin.id, next.id, stop.travel))}
+                              onChange={isOrganizer ? onChange : undefined}
+                            />
+                          )
+                        }
                       >
                         {menu(pin, stop)}
                       </StopItem>
@@ -397,7 +410,7 @@ function StopItem({
   color,
   draggable,
   onShow,
-  next,
+  leg,
   children,
 }: {
   id: string;
@@ -407,7 +420,7 @@ function StopItem({
   color: string;
   draggable: boolean;
   onShow: () => void;
-  next?: Pin;
+  leg: React.ReactNode;
   children: React.ReactNode;
 }) {
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } =
@@ -444,7 +457,7 @@ function StopItem({
         </button>
         {children}
       </div>
-      {next && <Leg from={pin} to={next} />}
+      {leg}
     </li>
   );
 }

@@ -44,7 +44,13 @@ select throws_ok($$select replace_plan('b0000000-0000-0000-0000-000000000000', '
 reset role;
 select pg_temp.login('00000000-0000-0000-0000-0000000000b1');
 select throws_ok($$select replace_plan('a0000000-0000-0000-0000-000000000000', '[]')$$, '42501', 'not_allowed', 'Roamers cannot replace the plan');
+select is_empty($$update day_stops set travel = 'foot' returning 1$$, 'Roamers cannot change how the group travels');
 select is((select count(*)::int from days), 2, 'and nothing was deleted');
+
+reset role;
+select pg_temp.login('00000000-0000-0000-0000-0000000000a1');
+select results_eq($$select distinct travel::text from day_stops$$, array['car'], 'stops start out by car');
+select isnt_empty($$update day_stops set travel = 'transit' returning 1$$, 'organizers change how the group travels');
 
 -- Proposals ---------------------------------------------------------------
 reset role;

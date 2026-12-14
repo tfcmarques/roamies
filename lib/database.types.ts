@@ -71,14 +71,14 @@ isOneToOne: false
                   ]
                 },"day_stops": {
                   Row: {
-                    "day_id": string,"id": string,"pin_id": string,"position": number,"trip_id": string
+                    "day_id": string,"id": string,"pin_id": string,"position": number,"travel": Database["public"]['Enums']["travel_mode"],"trip_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "day_id": string,"id"?: string,"pin_id": string,"position": number,"trip_id": string
+                    "day_id": string,"id"?: string,"pin_id": string,"position": number,"travel"?: Database["public"]['Enums']["travel_mode"],"trip_id": string
                   }
                   Update: {
-                    "day_id"?: string,"id"?: string,"pin_id"?: string,"position"?: number,"trip_id"?: string
+                    "day_id"?: string,"id"?: string,"pin_id"?: string,"position"?: number,"travel"?: Database["public"]['Enums']["travel_mode"],"trip_id"?: string
                   }
                   Relationships: [
                     {
@@ -331,7 +331,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "budget_mode": "private_max"|"organizer_proposes"|"core_plus_extras","budget_response": "works_for_me"|"too_high","member_role": "roamer"|"organizer","pin_category": "see"|"eat","pin_type": "want"|"wouldnt_mind"|"personal","proposal_kind": "add"|"move"|"remove","proposal_status": "pending"|"approved"|"declined"
+            "budget_mode": "private_max"|"organizer_proposes"|"core_plus_extras","budget_response": "works_for_me"|"too_high","member_role": "roamer"|"organizer","pin_category": "see"|"eat","pin_type": "want"|"wouldnt_mind"|"personal","proposal_kind": "add"|"move"|"remove","proposal_status": "pending"|"approved"|"declined","travel_mode": "car"|"foot"|"bike"|"transit"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -451,7 +451,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "budget_mode": ["private_max", "organizer_proposes", "core_plus_extras"],"budget_response": ["works_for_me", "too_high"],"member_role": ["roamer", "organizer"],"pin_category": ["see", "eat"],"pin_type": ["want", "wouldnt_mind", "personal"],"proposal_kind": ["add", "move", "remove"],"proposal_status": ["pending", "approved", "declined"]
+            "budget_mode": ["private_max", "organizer_proposes", "core_plus_extras"],"budget_response": ["works_for_me", "too_high"],"member_role": ["roamer", "organizer"],"pin_category": ["see", "eat"],"pin_type": ["want", "wouldnt_mind", "personal"],"proposal_kind": ["add", "move", "remove"],"proposal_status": ["pending", "approved", "declined"],"travel_mode": ["car", "foot", "bike", "transit"]
           }
         }
 } as const

@@ -73,7 +73,8 @@ With trip dates set, the suggestion fills exactly those days, and the least want
 
 | Service | Used for | What it sees |
 | --- | --- | --- |
-| OpenFreeMap | map tiles | the viewer's IP address and map area |
+| OpenFreeMap | map tiles, names of tapped places | the viewer's IP address and map area |
+| FOSSGIS (routing.openstreetmap.de) | routes, distances and times between planned stops, at most one request a second per browser | the stops' locations, the viewer's IP address; it keeps logs |
 | Photon | place search, country outline | search text, country, map area |
 | Wikipedia, Wikimedia Commons | one lookup per pin, by its owner's browser | the pin's name and location; viewers' IP addresses when they load a photo |
 | Google | reviews and directions links, only when tapped | the place name and city, or two locations |

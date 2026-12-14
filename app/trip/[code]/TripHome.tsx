@@ -8,6 +8,7 @@ import type { Target } from "@/components/MapView";
 import { Button, IconButton } from "@/components/ui";
 import { localToday, tripDay } from "@/lib/dates";
 import { boundsOf, buildRoadmap } from "@/lib/roadmap";
+import { useRoutes } from "@/lib/useRoutes";
 import { BudgetScreen } from "./BudgetScreen";
 import { MapScreen, type Panel, type RoadmapView } from "./MapScreen";
 import { MemberHome } from "./MemberHome";
@@ -63,6 +64,7 @@ export function TripHome(props: TripData & { onChange: () => Promise<void> }) {
   }
 
   const road = useMemo(() => buildRoadmap(days, stops, pins), [days, stops, pins]);
+  const { runs, legs } = useRoutes(road);
   const [west, south, east, north] =
     boundsOf(road.find((d) => d.id === openDay)?.stops ?? []) ??
     boundsOf(road.flatMap((d) => d.stops)) ??
@@ -80,7 +82,7 @@ export function TripHome(props: TripData & { onChange: () => Promise<void> }) {
     const dim = (id: string) => !!shown && shown.id !== id;
     return {
       pins: [...road.flatMap((d) => d.stops), ...pins.filter((p) => p.type === "personal")],
-      routes: road.map((d) => ({ color: d.color, points: d.stops, dim: dim(d.id) })),
+      routes: runs.map(({ dayId, ...run }) => ({ ...run, dim: dim(dayId) })),
       labels: new Map(
         road.flatMap((d, i) =>
           d.stops.map((pin, n) => [
@@ -91,11 +93,11 @@ export function TripHome(props: TripData & { onChange: () => Promise<void> }) {
       ),
       target,
     };
-  }, [road, pins, openDay, target]);
+  }, [road, runs, pins, openDay, target]);
 
   const onRoad = roadmap && tab === "plan";
   const map = (
-    <MapScreen {...props} roadmap={onRoad ? view : undefined} openPanel={panel} onPanel={setPanel} />
+    <MapScreen {...props} routes={view.routes} roadmap={onRoad ? view : undefined} openPanel={panel} onPanel={setPanel} />
   );
   const side = (
     <div className="min-h-0 grow overflow-y-auto">
@@ -104,6 +106,8 @@ export function TripHome(props: TripData & { onChange: () => Promise<void> }) {
           <Roadmap
             {...props}
             road={road}
+            legs={legs}
+            onChange={isOrganizer ? props.onChange : undefined}
             openDay={openDay}
             onOpenDay={(id) => {
               setOpenDay(id);
@@ -116,7 +120,7 @@ export function TripHome(props: TripData & { onChange: () => Promise<void> }) {
         {tab === "plan" && !onRoad && (
           <>
             {locked && <Button variant="quiet" onClick={() => setEditing(false)}>Back to the roadmap</Button>}
-            <PlanScreen {...props} onShowPin={showPin} />
+            <PlanScreen {...props} legs={legs} onShowPin={showPin} />
           </>
         )}
         {tab === "budget" && <BudgetScreen {...props} />}

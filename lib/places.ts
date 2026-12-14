@@ -1,5 +1,6 @@
 // Place search by Photon (photon.komoot.io): free, no key, fair use. Only search when asked to,
 // never on every keystroke.
+import type { LegFound, Travel } from "./route";
 
 export type Place = { name: string; detail: string; lat: number; lng: number };
 /** west, south, east, north */
@@ -72,15 +73,24 @@ export function nearest<T extends Spot>(to: Spot, items: T[]): T | undefined {
   return items.toSorted((a, b) => distance(to, a) - distance(to, b))[0];
 }
 
-/** "About 1.2 km, 21 min on foot". Straight-line based, so the walk allows 30% for real streets. */
-export function legText(a: Spot, b: Spot): string {
-  const km = distance(a, b) * 111.2;
+/** "8.3 km, 11 min" along a found route. Otherwise "About 1.2 km" in a straight line, with a
+    walking time that allows 30% for real streets. */
+export function legText(a: Spot, b: Spot, travel: Travel, found?: LegFound): string {
+  const km = found?.km ?? distance(a, b) * 111.2;
   if (km < 0.05) return "Right next door";
-  const far = `About ${km < 10 ? km.toFixed(1) : Math.round(km)} km`;
-  const minutes = Math.max(1, Math.round(((km * 1.3) / 4.8) * 60));
-  return km <= 3 ? `${far}, ${minutes} min on foot` : far;
+  const far = `${found ? "" : "About "}${km < 10 ? km.toFixed(1) : Math.round(km)} km`;
+  const minutes = found?.minutes ?? (travel === "foot" ? ((km * 1.3) / 4.8) * 60 : null);
+  return minutes === null ? far : `${far}, ${duration(minutes)}`;
 }
 
-/** Opens Google Maps in its own tab; it picks walking, transit or driving. */
-export const directionsUrl = (a: Spot, b: Spot) =>
-  `https://www.google.com/maps/dir/?api=1&origin=${a.lat},${a.lng}&destination=${b.lat},${b.lng}`;
+function duration(minutes: number): string {
+  const total = Math.max(1, Math.round(minutes));
+  if (total < 60) return `${total} min`;
+  return total % 60 ? `${Math.floor(total / 60)} h ${total % 60} min` : `${total / 60} h`;
+}
+
+const googleModes: Record<Travel, string> = { car: "driving", foot: "walking", bike: "bicycling", transit: "transit" };
+
+/** Opens Google Maps in its own tab, for turn-by-turn directions and timetables. */
+export const directionsUrl = (a: Spot, b: Spot, travel: Travel) =>
+  `https://www.google.com/maps/dir/?api=1&origin=${a.lat},${a.lng}&destination=${b.lat},${b.lng}&travelmode=${googleModes[travel]}`;

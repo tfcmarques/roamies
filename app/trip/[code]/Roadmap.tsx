@@ -10,6 +10,7 @@ import { addDays, dayLabel, localToday, showDate, tripDay } from "@/lib/dates";
 import { pinIcons } from "@/lib/pins";
 import { mealLabels } from "@/lib/plan";
 import { roadX, type RoadDay } from "@/lib/roadmap";
+import { legKey, type LegFound } from "@/lib/route";
 import { sideTrips } from "@/lib/suggest";
 import type { TripData } from "./TripScreen";
 
@@ -22,12 +23,17 @@ export function Roadmap({
   stops,
   cities,
   road,
+  legs,
+  onChange,
   openDay,
   onOpenDay,
   onShowPin,
   onEdit,
 }: TripData & {
   road: RoadDay[];
+  legs: Map<string, LegFound>;
+  /** Organizers only. */
+  onChange?: () => Promise<void>;
   openDay: string | null;
   onOpenDay: (id: string | null) => void;
   onShowPin: (id: string) => void;
@@ -117,7 +123,16 @@ export function Roadmap({
                             {pin.note && <span className="block text-sm whitespace-pre-wrap text-ink/70">{pin.note}</span>}
                           </span>
                         </button>
-                        {day.stops[n + 1] && <Leg from={pin} to={day.stops[n + 1]} />}
+                        {day.stops[n + 1] && (
+                          <Leg
+                            stopId={pin.stopId}
+                            from={pin}
+                            to={day.stops[n + 1]}
+                            travel={pin.travel}
+                            found={legs.get(legKey(pin.id, day.stops[n + 1].id, pin.travel))}
+                            onChange={onChange}
+                          />
+                        )}
                       </li>
                     ))}
                   </ol>
