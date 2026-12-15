@@ -12,8 +12,8 @@ export const pinColors = {
   wouldnt_mind: "bg-sunshine",
   personal: "bg-white border-dashed",
 };
-export const pinCategories = { see: "See", eat: "Eat" };
-export const pinIcons = { see: "📷", eat: "🍜" };
+export const pinCategories = { see: "See", eat: "Eat", shop: "Shop" };
+export const pinIcons = { see: "📷", eat: "🍜", shop: "🛍️" };
 
 export const voteCount = (n: number) => `${n} ${n === 1 ? "vote" : "votes"}`;
 

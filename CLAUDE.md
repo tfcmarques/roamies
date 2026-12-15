@@ -44,7 +44,7 @@ Mascot **Archie**: white miniature Schnauzer puppy, black eyes, black nose, tiny
 ## Suggested build order
 
 1. Scaffold Next.js + Supabase, theme tokens, Archie placeholder.
-2. Data model + RLS: trips, members (role, PIN hash), pins (type: want / wouldnt_mind / personal, category: see / eat, optional price, owner), votes, budgets, days, day stops, plan proposals.
+2. Data model + RLS: trips, members (role, PIN hash), pins (type: want / wouldnt_mind / personal, category: see / eat / shop, optional price, owner), votes, budgets, days, day stops, plan proposals.
 3. Create trip, invite link, join flow (name, avatar, PIN), rejoin on a new device.
 4. Map: country, then city focus, drop pins, popovers, realtime updates.
 5. Voting.

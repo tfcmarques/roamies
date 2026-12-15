@@ -53,7 +53,7 @@ The map is the heart of Roamies. A trip starts from a country (say, Japan) and l
 
 - There's no "don't want" pin. If you don't want it, you don't pin it.
 - Only the person who added a pin can edit or remove it. Everyone can vote on group pins. The most-voted pins get priority in the plan.
-- Tapping a pin opens a card: name, category (see or eat), who added it, its votes, its price if it has one, a short note, and the extras below.
+- Tapping a pin opens a card: name, category (see, eat or shop), who added it, its votes, its price if it has one, a short note, and the extras below.
 - On laptops the map stays on the right, next to the plan, budget or friends. On phones each has its own tab.
 
 Pins can carry an optional price: an entry fee for paid places like museums, or a rough price per person for food spots. A free sightseeing pin skips it.
@@ -89,7 +89,7 @@ Suggestions come from simple rules in the browser, with no paid AI:
 
 1. Group pins by city, then by neighborhood (pins close together on the map).
 2. Within each area, sort pins by votes, Want before Wouldn't mind.
-3. Fill each day with about 4–5 stops, putting food pins in lunch and dinner slots.
+3. Fill each day with about 4–5 stops, putting food pins in lunch and dinner slots. Shops are planned like sights.
 4. Show personal pins next to the nearest day as optional side trips.
 
 Once the dates are locked, the plan becomes the **Roadmap**: a winding road with a milestone per day, next to a map with each day's route in its own color. Archie stands on today, which opens by itself; tapping any day shows its stops in order and zooms the map to them. Between two stops it shows how the group travels, the distance and the time, with a link to directions. It covers wayfinding only, never costs. Organizers can still edit the days from there.

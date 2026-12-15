@@ -63,7 +63,7 @@ export function suggestDays(pins: Pinned[], cities: City[], dayCount?: number): 
 function cityDays(ranked: Pinned[], count: number): string[][] {
   const meals = ranked.filter((p) => p.category === "eat").slice(0, count * MEALS_PER_DAY);
   const sights = ranked
-    .filter((p) => p.category === "see")
+    .filter((p) => p.category !== "eat")
     .slice(0, count * STOPS_PER_DAY - meals.length);
   const chosen = [...meals, ...sights].sort(byPriority);
 

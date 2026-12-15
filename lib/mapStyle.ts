@@ -69,10 +69,12 @@ export function roamiesStyle(style: StyleSpecification, cssVar: (name: string) =
 export type MapPlace = Pick<Pin, "name" | "category">;
 
 const eateries = new Set(["restaurant", "fast_food", "cafe", "bar", "beer", "ice_cream", "bakery"]);
+const shops = new Set(["shop", "grocery", "clothing_store", "alcohol_shop", "music"]);
 
 /** Reads a tapped map label; null when it has no name. */
 export function toMapPlace(properties: Record<string, unknown>): MapPlace | null {
   const name = properties.name_en || properties["name:latin"] || properties.name;
   if (typeof name !== "string") return null;
-  return { name: name.slice(0, 120), category: eateries.has(String(properties.class)) ? "eat" : "see" };
+  const kind = String(properties.class);
+  return { name: name.slice(0, 120), category: eateries.has(kind) ? "eat" : shops.has(kind) ? "shop" : "see" };
 }

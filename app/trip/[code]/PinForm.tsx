@@ -108,7 +108,7 @@ export function PinForm({
           <Choice
             key={`${place?.name} ${place?.category}`}
             name="category"
-            legend="See or eat?"
+            legend="See, eat or shop?"
             options={pinCategories}
             selected={pin?.category ?? place?.category ?? "see"}
           />
