@@ -37,6 +37,7 @@ Share one link, pin places on a map with your friends, vote, and get a day-by-da
 - [Deploy](#deploy)
 - [Privacy, limits and costs](#privacy-limits-and-costs)
 - [What's next](#whats-next)
+- [License](#license)
 
 ## Why Roamies
 
@@ -258,3 +259,7 @@ Ideas that fit the principles, not commitments:
 - Printing or sharing the roadmap as an image.
 
 Not planned: payments or cost splitting, accounts, and paid AI.
+
+## License
+
+[MIT](LICENSE). Map data © OpenStreetMap contributors. Place photos come from Wikimedia Commons under their own licenses, credited in the app.
