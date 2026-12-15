@@ -81,7 +81,7 @@ It's a personal, non-commercial project for a group of friends, and it's free to
 
 | Feature | Details |
 | --- | --- |
-| **Trip progress** | A short road across the top of every trip: Pin, Vote, Budget, Dates, Go. Finished stages turn teal, and a line underneath says what's next, like "3 of 4 voted". |
+| **Trip progress** | A short road across the top of every trip: Pin, Vote, Budget, Dates, Go. Finished stages turn teal, and a line underneath says what's next, like "3 of 4 voted". On phones it folds into one line that opens on tap. |
 | **Trips without accounts** | One link per trip. Friends pick a name, an avatar and a 4-digit PIN for that trip only. The browser remembers them, the PIN works on another device, and the home page lists your trips. |
 | **Map and pins** | Cities, then pins with category, price and note. Tap a place on the map to fill one in, or search; live updates for everyone, and Archie sniffing around empty cities. |
 | **Photos, descriptions, reviews, comments** | A photo and short description from Wikipedia when there's a match, up to 3 uploads by the pin's owner, a Google link to look up reviews, and friends' comments. |
@@ -137,7 +137,7 @@ Then open http://localhost:6006.
 | Group | Components |
 | --- | --- |
 | **Foundations** | Colors, typography (Fredoka, a 4-step heading scale and 4 text sizes), spacing and shape, icons |
-| **Actions** | `Button` (primary, secondary, quiet in sm 44px, md 48px, lg 56px), `ButtonLink`, `IconButton` |
+| **Actions** | `Button` (primary, secondary, quiet in sm 32px, md 40px, lg 48px), `ButtonLink`, `IconButton` |
 | **Forms** | `Field` with hints, `Input`, `Select`, `Textarea`, `PinInput`, `Checkbox`, `Choice`, `ErrorText` |
 | **Content** | `Card` (plain, success, highlight), `Stop` (the numbered circle), `Badge`, `Chip` |
 | **Brand** | Archie in five moods, his face as the logo, and the animal avatars |

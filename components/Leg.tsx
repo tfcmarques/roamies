@@ -4,7 +4,7 @@ import { useState } from "react";
 import { directionsUrl, legText } from "@/lib/places";
 import { travelModes, type LegFound, type Travel } from "@/lib/route";
 import { supabase } from "@/lib/supabase";
-import { ErrorText, Select } from "./ui";
+import { CompactSelect, ErrorText } from "./ui";
 import { ArrowOutIcon } from "./ui/icons/icons";
 
 type Stop = { name: string; lat: number; lng: number };
@@ -43,11 +43,11 @@ export function Leg({
 
   return (
     <div className="pl-4">
-      <div className="flex flex-wrap items-center gap-x-3 text-sm text-ink/80">
-        <span aria-hidden className="h-12 border-l-[3px] border-dashed border-ink/30" />
+      <div className="flex flex-wrap items-center gap-x-2 text-sm sm:gap-x-3 text-ink/80">
+        <span aria-hidden className="h-9 border-l-[3px] border-dashed border-ink/30" />
         {onChange ? (
-          <Select
-            compact
+          <CompactSelect
+            shown={travelModes[saving ?? travel]}
             aria-label={`How to get from ${from.name} to ${to.name}`}
             value={saving ?? travel}
             disabled={!!saving}
@@ -58,7 +58,7 @@ export function Leg({
                 {label}
               </option>
             ))}
-          </Select>
+          </CompactSelect>
         ) : (
           <span className="font-medium">{travelModes[travel]}</span>
         )}
@@ -67,10 +67,11 @@ export function Leg({
           href={directionsUrl(from, to, saving ?? travel)}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Directions from ${from.name} to ${to.name}`}
-          className="inline-flex min-h-11 items-center gap-1 font-medium underline decoration-ink/40 underline-offset-4 hover:decoration-ink"
+          aria-label={`Go: directions from ${from.name} to ${to.name}`}
+          className="ml-auto relative inline-flex min-h-8 items-center gap-1 pr-1 font-medium after:absolute after:-inset-1.5 sm:ml-0 underline decoration-ink/40 underline-offset-4 hover:decoration-ink"
         >
-          Directions
+          <span className="sm:hidden">Go</span>
+          <span className="hidden sm:inline">Directions</span>
           <ArrowOutIcon className="size-4" />
         </a>
       </div>

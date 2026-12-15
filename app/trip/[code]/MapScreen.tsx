@@ -132,7 +132,7 @@ export function MapScreen({
   }
 
   return (
-    <div className="relative min-h-0 grow overflow-hidden">
+    <div className="map-area relative min-h-0 grow overflow-hidden">
       <LazyMap
         pins={roadmap?.pins ?? pins}
         labels={roadmap?.labels}
@@ -175,26 +175,26 @@ export function MapScreen({
             <p role="status" className="grow font-medium">
               Everyone has voted. Archie is doing the happy wiggle
             </p>
-            <Button variant="quiet" onClick={dismissCelebration}>Good boy</Button>
+            <Button variant="quiet" size="sm" onClick={dismissCelebration}>Good boy</Button>
           </section>
         )}
         {!panel && !cities.length && open && (
           <Sheet>
             <div className="flex items-center gap-4">
-              <Archie mood="sniff" className="w-20 shrink-0" />
-              <p className="text-lg">Nowhere to sniff yet. Add the first city to start pinning.</p>
+              <Archie mood="sniff" className="w-14 shrink-0 sm:w-20" />
+              <p>Nowhere to sniff yet. Add the first city to start pinning.</p>
             </div>
             <Button onClick={() => show({ kind: "city" })}>Add a city</Button>
           </Sheet>
         )}
         {!panel && !roadmap && cityIsEmpty && (
-          <Sheet>
+          <Sheet floating>
             <div className="flex items-center gap-4">
-              <Archie mood="sniff" className="w-20 shrink-0" />
-              <p className="text-lg">No pins in {city.name} yet. Archie is sniffing around.</p>
+              <Archie mood="sniff" className="w-14 shrink-0 sm:w-20" />
+              <p>No pins in {city.name} yet. Archie is sniffing around.</p>
             </div>
             {open && (isOrganizer || city.added_by === me) && (
-              <Button variant="secondary" onClick={removeCity}>Remove {city.name}</Button>
+              <Button variant="secondary" size="sm" onClick={removeCity}>Remove {city.name}</Button>
             )}
             <ErrorText>{error}</ErrorText>
           </Sheet>
@@ -283,9 +283,31 @@ function wasCelebrated(tripId: string) {
   }
 }
 
-function Sheet({ children }: { children: React.ReactNode }) {
+/**
+ * On phones: a panel along the bottom edge with the map running behind it, as map apps do. It leaves the
+ * map in view, unless something inside is marked data-tall. floating: a card, for when a button follows it.
+ */
+function Sheet({ floating, children }: { floating?: boolean; children: React.ReactNode }) {
+  // the map's credits must stay readable, so they ride on top of the panel (globals.css)
+  function liftCredits(sheet: HTMLElement | null) {
+    const area = sheet?.closest<HTMLElement>(".map-area");
+    if (!sheet || !area || floating) return;
+    const observer = new ResizeObserver(() => area.style.setProperty("--sheet", `${sheet.offsetHeight}px`));
+    observer.observe(sheet);
+    return () => {
+      observer.disconnect();
+      area.style.removeProperty("--sheet");
+    };
+  }
+
   return (
-    <section className="pointer-events-auto flex max-h-[45dvh] w-full flex-col gap-4 overflow-y-auto rounded-3xl border-2 border-ink/10 bg-white p-5 shadow-lg sm:max-h-[70dvh] sm:w-96">
+    <section
+      ref={liftCredits}
+      className={`pointer-events-auto flex max-h-[45dvh] flex-col gap-3 overflow-y-auto border-ink/10 bg-white p-4 shadow-lg has-data-tall:max-h-[70dvh] sm:m-0 sm:max-h-[70dvh] sm:w-96 sm:gap-4 sm:rounded-3xl sm:border-2 sm:p-5 ${
+        // the margins cancel the padding around it
+        floating ? "w-full rounded-3xl border-2" : "-mx-3 -mb-16 w-[calc(100%+1.5rem)] rounded-t-3xl border-t-2"
+      }`}
+    >
       {children}
     </section>
   );

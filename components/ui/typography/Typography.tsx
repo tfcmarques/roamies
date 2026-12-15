@@ -3,20 +3,20 @@ import type { ElementType, ReactNode } from "react";
 // One family (Fredoka, theme/fonts.ts), two weights for headings and text: 600 and 400, with 500 for labels.
 export const headingSizes = {
   /** The one big line of a marketing page. */
-  display: "text-5xl leading-[1.05] md:text-6xl lg:text-7xl",
+  display: "text-4xl leading-[1.05] sm:text-5xl md:text-6xl lg:text-7xl",
   /** Page titles and landing section titles. */
-  title: "text-4xl leading-tight lg:text-5xl",
+  title: "text-2xl leading-tight sm:text-3xl lg:text-5xl",
   /** Card and panel titles. */
-  section: "text-2xl leading-snug",
+  section: "text-lg leading-snug sm:text-xl",
   /** Groups inside a card: a day, a list. */
-  item: "text-xl leading-snug",
+  item: "text-base leading-snug sm:text-lg",
 };
 
 export const textSizes = {
   /** The paragraph right under a display or title heading. */
-  lead: "text-xl",
+  lead: "text-lg sm:text-xl",
   /** Longer reading, like answers and descriptions. */
-  body: "text-lg",
+  body: "text-base sm:text-lg",
   /** Interface copy: most paragraphs in the app. */
   base: "text-base",
   /** Hints, meta and captions. */

@@ -36,10 +36,12 @@ export function PlaceSearch({
 
   return (
     <div className="flex flex-col gap-2">
-      <form onSubmit={submit} className="flex flex-col gap-2">
-        <Field label={label}>
-          <Input name="q" type="search" required maxLength={100} autoComplete="off" />
-        </Field>
+      <form onSubmit={submit} className="flex items-end gap-2">
+        <div className="min-w-0 flex-1">
+          <Field label={label}>
+            <Input name="q" type="search" required maxLength={100} autoComplete="off" />
+          </Field>
+        </div>
         <Button variant="secondary" disabled={busy}>{busy ? "Searching…" : "Search"}</Button>
       </form>
       <ErrorText>{message}</ErrorText>
@@ -52,10 +54,10 @@ export function PlaceSearch({
                 setResults([]);
                 onPick(place);
               }}
-              className="min-h-11 w-full rounded-2xl bg-cream px-4 py-2 text-left"
+              className="min-h-11 w-full rounded-2xl bg-cream px-3 py-1.5 text-left"
             >
               <span className="font-medium">{place.name}</span>
-              {place.detail && <span className="block text-sm">{place.detail}</span>}
+              {place.detail && <span className="block text-ink/70">{place.detail}</span>}
             </button>
           </li>
         ))}

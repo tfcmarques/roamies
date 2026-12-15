@@ -28,7 +28,7 @@ export function PlanPreview({
     <>
       <Card>
         <div className="flex items-center gap-4">
-          <Archie mood="lead" className="w-20 shrink-0" />
+          <Archie mood="lead" className="w-14 shrink-0 sm:w-20" />
           <div>
             <Heading>A suggested plan</Heading>
             <p>
@@ -39,10 +39,12 @@ export function PlanPreview({
         </div>
         {days.length > 0 && <p>Using it replaces the current plan.</p>}
         <ErrorText>{message}</ErrorText>
-        <Button disabled={busy} onClick={onAccept}>
-          Use this plan
-        </Button>
-        <Button variant="quiet" onClick={onCancel}>Not now</Button>
+        <div className="flex items-center gap-3">
+          <Button disabled={busy} onClick={onAccept}>
+            Use this plan
+          </Button>
+          <Button variant="quiet" onClick={onCancel}>Not now</Button>
+        </div>
       </Card>
       {preview.map((ids, i) => (
         <Card key={i}>

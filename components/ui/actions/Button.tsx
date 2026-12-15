@@ -5,11 +5,18 @@ export type ButtonVariant = "primary" | "secondary" | "quiet";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex w-fit items-center justify-center gap-2 rounded-full transition-colors disabled:pointer-events-none disabled:opacity-60 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  "relative inline-flex w-fit items-center justify-center gap-2 rounded-full transition-colors disabled:pointer-events-none disabled:opacity-60 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-ink";
+
+/** Stretches a 32px control's touch target to 44px without changing how it looks. Needs `relative`. */
+export const touchTarget = "after:absolute after:inset-x-0 after:-inset-y-1.5";
 
 // Every variant of one size shares the height, so buttons side by side line up.
-const heights: Record<ButtonSize, string> = { sm: "min-h-11 text-base", md: "min-h-12 text-lg", lg: "min-h-14 text-xl" };
-const padding: Record<ButtonSize, string> = { sm: "px-4", md: "px-5", lg: "px-7" };
+const heights: Record<ButtonSize, string> = {
+  sm: `min-h-8 text-sm [&_svg]:size-4 ${touchTarget}`,
+  md: "min-h-10 text-base",
+  lg: "min-h-12 text-xl",
+};
+const padding: Record<ButtonSize, string> = { sm: "px-3", md: "px-5", lg: "px-6" };
 
 const variants: Record<ButtonVariant, (size: ButtonSize) => string> = {
   // White on the bright coral only reads as large, bold text (3.6:1), so smaller sizes use the deeper coral (4.9:1).
@@ -49,7 +56,7 @@ export function IconButton({
       {...props}
       aria-label={label}
       title={label}
-      className={`${size === "sm" ? "size-11" : "size-12"} flex shrink-0 items-center justify-center rounded-full border-2 border-ink bg-white text-ink transition-colors hover:bg-cream disabled:opacity-60 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-ink`}
+      className={`${size === "sm" ? "size-8 after:absolute after:-inset-1.5 [&_svg]:size-4" : "size-10"} relative flex shrink-0 items-center justify-center rounded-full border-2 border-ink bg-white text-ink transition-colors hover:bg-cream disabled:opacity-60 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-ink`}
     >
       {icon}
     </button>

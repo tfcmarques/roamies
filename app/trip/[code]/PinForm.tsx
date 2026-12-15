@@ -41,6 +41,13 @@ export function PinForm({
     setFilledFrom(place);
     if (place && !pin) setName(place.name);
   }
+  // picking the spot needs the map in view; the rest of the form needs the room
+  const [placing, setPlacing] = useState(!at);
+  const [placedAt, setPlacedAt] = useState(at);
+  if (at !== placedAt) {
+    setPlacedAt(at);
+    setPlacing(false);
+  }
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const asksSplurge = trip.budgets_on && trip.budget_mode === "core_plus_extras";
@@ -82,18 +89,38 @@ export function PinForm({
   }
 
   return (
-    <div className="flex flex-col gap-4">
-      <Heading>{pin ? "Edit pin" : "New pin"}</Heading>
-      <PlaceSearch
-        label={pin ? "Move it: search, or tap the map" : "Tap a place on the map, or search"}
-        search={(q) => searchPlaces(q, trip.country_code, focus)}
-        onPick={(place) => {
-          if (!pin) setName(place.name.slice(0, 120));
-          onMove(place);
-        }}
-      />
+    <div className="flex flex-col gap-3 sm:gap-4">
+      <div className="flex items-center justify-between gap-3">
+        <Heading>{pin ? "Edit pin" : "New pin"}</Heading>
+        {!placing && (
+          <Button variant="quiet" size="sm" type="button" onClick={() => setPlacing(true)}>
+            Move it
+          </Button>
+        )}
+      </div>
+      {placing && (
+        <>
+          <PlaceSearch
+            label={at ? "Tap its new spot, or search" : "Tap a place, or search"}
+            search={(q) => searchPlaces(q, trip.country_code, focus)}
+            onPick={(place) => {
+              if (!pin) setName(place.name.slice(0, 120));
+              onMove(place);
+            }}
+          />
+          <Button variant="quiet" type="button" onClick={() => (at ? setPlacing(false) : onDone())}>
+            {at ? "Keep it here" : "Cancel"}
+          </Button>
+        </>
+      )}
       {at && (
-        <form onSubmit={submit} className="flex flex-col gap-4">
+        // hidden, not removed, while the pin moves: what was typed stays
+        <form
+          onSubmit={submit}
+          hidden={placing}
+          data-tall={placing ? undefined : ""}
+          className="flex flex-col gap-3 [[hidden]]:hidden sm:gap-4"
+        >
           <Field label="Name">
             <Input
               value={name}
@@ -112,27 +139,29 @@ export function PinForm({
             options={pinCategories}
             selected={pin?.category ?? place?.category ?? "see"}
           />
-          <Field label="City">
-            {/* keyed so a new location re-suggests the nearest city */}
-            <Select key={suggestedCity} name="city" defaultValue={suggestedCity ?? undefined}>
-              {cities.map((city) => (
-                <option key={city.id} value={city.id}>
-                  {city.name}
-                </option>
-              ))}
-            </Select>
-          </Field>
-          <Field label={`Price per person in ${trip.currency}`} hint="Optional">
-            <Input
-              name="price"
-              type="number"
-              inputMode="decimal"
-              min="0"
-              max="99999999"
-              step="0.01"
-              defaultValue={pin?.price ?? ""}
-            />
-          </Field>
+          <div className="grid grid-cols-2 items-end gap-3">
+            <Field label="City">
+              {/* keyed so a new location re-suggests the nearest city */}
+              <Select key={suggestedCity} name="city" defaultValue={suggestedCity ?? undefined}>
+                {cities.map((city) => (
+                  <option key={city.id} value={city.id}>
+                    {city.name}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+            <Field label={`Price in ${trip.currency}`} hint="Per person, optional">
+              <Input
+                name="price"
+                type="number"
+                inputMode="decimal"
+                min="0"
+                max="99999999"
+                step="0.01"
+                defaultValue={pin?.price ?? ""}
+              />
+            </Field>
+          </div>
           {asksSplurge && (
             <Checkbox
               name="splurge"
@@ -148,13 +177,18 @@ export function PinForm({
               defaultValue={pin?.note ?? ""}
             />
           </Field>
-          <ErrorText>{error}</ErrorText>
-          <Button disabled={busy || !name.trim()}>{pin ? "Save" : "Drop pin"}</Button>
+          {/* stays in view while the fields scroll under it; the margins cancel the sheet's padding */}
+          <div className="sticky -bottom-4 -mx-4 -mb-4 flex flex-col gap-2 border-t-2 border-ink/10 bg-white px-4 py-3 sm:-bottom-5 sm:-mx-5 sm:-mb-5 sm:px-5">
+            <ErrorText>{error}</ErrorText>
+            <div className="flex items-center gap-3">
+              <Button disabled={busy || !name.trim()}>{pin ? "Save" : "Drop pin"}</Button>
+              <Button variant="quiet" type="button" onClick={() => onDone()}>
+                Cancel
+              </Button>
+            </div>
+          </div>
         </form>
       )}
-      <Button variant="secondary" type="button" onClick={() => onDone()}>
-        Cancel
-      </Button>
     </div>
   );
 }

@@ -26,7 +26,7 @@ export function Avatar({ id }: { id: string }) {
   return (
     <span
       aria-hidden
-      className="flex size-14 shrink-0 items-center justify-center rounded-full bg-sunshine text-3xl"
+      className="flex size-8 shrink-0 items-center justify-center rounded-full bg-sunshine text-lg sm:size-10 sm:text-xl"
     >
       {avatars[id] ?? "🙂"}
     </span>

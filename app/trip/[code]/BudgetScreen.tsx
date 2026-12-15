@@ -86,10 +86,10 @@ function StatusCard({
     <Card tone={tone}>
       <div className="flex items-center gap-4">
       {status.status === "fits" && (
-        <Archie mood="wiggle" className="w-20 shrink-0" />
+        <Archie mood="wiggle" className="w-14 shrink-0 sm:w-20" />
       )}
       <div>
-        <h2 role="status" className="text-2xl font-semibold">
+        <h2 role="status" className="text-lg font-semibold sm:text-xl">
           {text}
         </h2>
         {status.status === "waiting" && <p>The status shows once everyone has answered.</p>}
@@ -139,10 +139,10 @@ function MyBudget({ me, trip, members, budget, onChange }: TripData & { onChange
   return (
     <Card>
       <Heading>Your budget</Heading>
-      <p>For spending during the trip: sights, food, tickets. Leave out flights and hotels.</p>
+      <p className="text-sm text-ink/70">For sights, food and tickets, not flights or hotels.</p>
       {!isPrivate && trip.proposed_max !== null && (
         <div className="flex flex-col gap-3">
-          <p className="text-lg">
+          <p>
             {trip.budget_mode === "core_plus_extras" ? "Core budget" : "Proposed"}:{" "}
             <strong>
               {trip.budget_mode === "organizer_proposes" && trip.proposed_min !== null
@@ -239,7 +239,7 @@ function BudgetSettings({ trip, onChange }: TripData & { onChange: () => Promise
           selected={mode}
           onChange={(value) => setMode(value as typeof mode)}
         />
-        <p>{modeHelp[mode]} Budgets cover spending during the trip, not flights or hotels.</p>
+        <p>{modeHelp[mode]}</p>
         {mode === "organizer_proposes" && (
           <Field label={`From, in ${trip.currency} (optional)`}>
             <Amount name="min" value={trip.proposed_min} />
@@ -250,7 +250,7 @@ function BudgetSettings({ trip, onChange }: TripData & { onChange: () => Promise
             <Amount name="max" required value={trip.proposed_max} />
           </Field>
         )}
-        <p>Changing the mode or the amounts asks everyone to answer again. Private numbers are kept.</p>
+        <p className="text-sm text-ink/70">Changing this asks everyone to answer again. Private numbers are kept.</p>
         <ErrorText>{error}</ErrorText>
         <Button variant="secondary" disabled={busy}>Save mode</Button>
       </form>

@@ -26,9 +26,11 @@ All variants of one size share a height, so a row of buttons lines up.
 
 | Size | Height | Text | Use for |
 | --- | --- | --- | --- |
-| `sm` | 44px | 16px | Dense rows: a stop's menu, proposals, member actions |
-| `md` | 48px | 18px | Almost everything in the app. The default |
-| `lg` | 56px | 20px bold | Marketing pages only: the homepage hero and closing call |
+| `sm` | 32px | 14px | Everything inside cards and rows: edit, move, vote, copy, remove |
+| `md` | 40px | 16px | A form's submit and cancel, next to 40px fields, or a screen's one main action. The default |
+| `lg` | 48px | 20px bold | Marketing pages only: the homepage hero and closing call |
+
+Never mix sizes in one row. Small buttons look 32px tall but react to touch over 44px.
 
 Primary `sm` and `md` use the deeper coral (`coral-dark`), because white text on the bright coral is only readable large and bold. `lg` uses the bright coral.
 

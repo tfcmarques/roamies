@@ -61,24 +61,24 @@ export function CreateTripForm({
   }
 
   return (
-    <main className="mx-auto grid max-w-5xl items-start gap-6 px-4 py-6 lg:grid-cols-[1fr_22rem] lg:gap-x-12 lg:py-10">
+    <main className="mx-auto grid max-w-5xl items-start gap-4 px-4 py-4 text-sm sm:gap-6 sm:py-6 lg:grid-cols-[1fr_22rem] lg:gap-x-12 lg:py-10">
       <header className="flex items-center gap-4 lg:col-span-full">
         <Link href="/" aria-label="Roamies home">
-          <ArchieIcon className="size-12" />
+          <ArchieIcon className="size-9 sm:size-10" />
         </Link>
         <Heading as="h1" size="title">Start a trip</Heading>
       </header>
       <form
         onSubmit={submit}
         onInput={(e) => setDraft(Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>)}
-        className="flex flex-col gap-6"
+        className="flex flex-col gap-4 sm:gap-6"
       >
         <Card>
           <StepTitle number={1}>The trip</StepTitle>
           <Field label="Trip name">
             <Input name="tripName" required maxLength={80} autoComplete="off" />
           </Field>
-          <div className="grid items-end gap-4 sm:grid-cols-[2fr_1fr]">
+          <div className="grid grid-cols-[3fr_2fr] items-end gap-3 sm:grid-cols-[2fr_1fr] sm:gap-4">
             <Field label="Country">
               <Select name="country" required defaultValue="">
                 <option value="" disabled>
@@ -99,8 +99,8 @@ export function CreateTripForm({
               </Select>
             </Field>
           </div>
-          <div className="grid items-end gap-4 sm:grid-cols-2">
-            <Field label="Starts" hint="Optional, dates can wait">
+          <div className="grid grid-cols-2 items-end gap-3 sm:gap-4">
+            <Field label="Starts" hint="Optional">
               <Input type="date" name="starts" />
             </Field>
             <Field label="Ends" hint="Optional">
@@ -133,7 +133,7 @@ export function CreateTripForm({
 
 function StepTitle({ number, children }: { number: number; children: ReactNode }) {
   return (
-    <h2 className="flex items-center gap-3 text-2xl font-semibold">
+    <h2 className="flex items-center gap-3 text-lg font-semibold sm:text-xl">
       <Stop size="lg">{number}</Stop>
       {children}
     </h2>

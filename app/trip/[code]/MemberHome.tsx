@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { Avatar } from "@/components/brand/Avatar";
+import { RowMenu } from "@/components/RowMenu";
 import { CheckIcon, CopyIcon, LockIcon } from "@/components/ui/icons/icons";
-import { Badge, Button, buttonStyles, Card, ErrorText, Heading, Input } from "@/components/ui";
+import { Badge, Button, Card, ErrorText, Heading, Input } from "@/components/ui";
 import type { Tables } from "@/lib/database.types";
 import { confirmAction } from "@/lib/confirm";
 import { voters } from "@/lib/pins";
@@ -70,12 +71,12 @@ export function MemberHome({
         <Heading>Invite friends</Heading>
         <Input readOnly aria-label="Invite link" value={link} onFocus={(e) => e.target.select()} />
         <div className="flex flex-wrap items-center gap-3">
-          <Button onClick={copy}>
+          <Button size="sm" onClick={copy}>
             {copied ? <CheckIcon /> : <CopyIcon />}
             {copied ? "Copied" : "Copy link"}
           </Button>
           {isOrganizer && (
-            <Button variant="quiet"
+            <Button variant="quiet" size="sm"
               disabled={busy}
               onClick={() =>
                 run(() =>
@@ -94,35 +95,14 @@ export function MemberHome({
         {trip.joining_locked && <p>Joining is locked. Nobody new can join.</p>}
       </Card>
 
-      {isOrganizer && (
-        <Card>
-          <Heading>Budgets</Heading>
-          <p>
-            {trip.budgets_on
-              ? "On. Turning them off hides the Budget tab; everyone's answers are kept."
-              : "Off. Turn them on to see whether the plan fits everyone."}
-          </p>
-          <Button variant="secondary"
-            disabled={busy}
-            onClick={() =>
-              run(() =>
-                supabase.from("trips").update({ budgets_on: !trip.budgets_on }).eq("id", trip.id),
-              )
-            }
-          >
-            {trip.budgets_on ? "Turn budgets off" : "Turn budgets on"}
-          </Button>
-        </Card>
-      )}
-
       {reset && (
         <Card>
           <Heading>Reset code for {reset.name}</Heading>
-          <p className="rounded-2xl bg-cream px-4 py-3 text-center text-3xl font-semibold tracking-widest select-all">
+          <p className="rounded-2xl bg-cream px-4 py-3 text-center text-2xl font-semibold tracking-widest select-all">
             {reset.code}
           </p>
           <p>Send it to {reset.name} now: it works once and won&apos;t be shown again.</p>
-          <Button variant="secondary" onClick={() => setReset(null)}>Done</Button>
+          <Button variant="secondary" size="sm" onClick={() => setReset(null)}>Done</Button>
         </Card>
       )}
 
@@ -136,10 +116,10 @@ export function MemberHome({
         <ErrorText>{error}</ErrorText>
         <ul className="flex flex-col gap-2">
           {members.map((m) => (
-            <li key={m.id} className="flex flex-wrap items-center gap-3 rounded-2xl bg-cream p-2 pr-3">
+            <li key={m.id} className="flex flex-wrap items-center gap-2 rounded-2xl bg-cream p-2 sm:gap-3 sm:pr-3">
               <Avatar id={m.avatar} />
               <div className="min-w-0 grow basis-0">
-                <p className="text-lg font-medium">
+                <p className="text-base font-medium">
                   {m.name}
                   {m.id === me && <span className="font-normal text-ink/70"> (you)</span>}
                 </p>
@@ -147,30 +127,23 @@ export function MemberHome({
               </div>
               {voted.has(m.id) ? (
                 <Badge tone="success">
-                  <CheckIcon className="size-4" />
+                  <CheckIcon className="size-3.5" />
                   Voted
                 </Badge>
               ) : (
                 <Badge tone="pending">No votes yet</Badge>
               )}
               {isOrganizer && m.id !== me && (
-                <details className="w-full">
-                  <summary
-                    className={`${buttonStyles({ variant: "secondary", size: "sm" })} min-h-10 w-fit cursor-pointer list-none text-sm [&::-webkit-details-marker]:hidden`}
-                  >
-                    Manage {m.name}
-                  </summary>
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    <Button variant="secondary" size="sm" disabled={busy} onClick={() => resetPin(m)}>
-                      Reset PIN
+                <RowMenu label={`Manage ${m.name}`}>
+                  <Button variant="secondary" size="sm" disabled={busy} onClick={() => resetPin(m)}>
+                    Reset PIN
+                  </Button>
+                  {m.role === "roamer" && (
+                    <Button variant="secondary" size="sm" disabled={busy} onClick={() => promote(m)}>
+                      Make organizer
                     </Button>
-                    {m.role === "roamer" && (
-                      <Button variant="secondary" size="sm" disabled={busy} onClick={() => promote(m)}>
-                        Make organizer
-                      </Button>
-                    )}
-                  </div>
-                </details>
+                  )}
+                </RowMenu>
               )}
             </li>
           ))}
@@ -182,6 +155,27 @@ export function MemberHome({
           </p>
         )}
       </Card>
+
+      {isOrganizer && (
+        <Card>
+          <Heading>Budgets</Heading>
+          <p>
+            {trip.budgets_on
+              ? "On. Turning them off hides the Budget tab; everyone's answers are kept."
+              : "Off. Turn them on to see whether the plan fits everyone."}
+          </p>
+          <Button variant="secondary" size="sm"
+            disabled={busy}
+            onClick={() =>
+              run(() =>
+                supabase.from("trips").update({ budgets_on: !trip.budgets_on }).eq("id", trip.id),
+              )
+            }
+          >
+            {trip.budgets_on ? "Turn budgets off" : "Turn budgets on"}
+          </Button>
+        </Card>
+      )}
     </>
   );
 }

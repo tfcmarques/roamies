@@ -106,7 +106,11 @@ export default function MapView({
 
   useEffect(() => {
     if (!target || !map.current) return;
-    if ("bounds" in target) map.current.fitBounds(target.bounds, { padding: 40, maxZoom: 15 });
+    // its box may have just changed size (DragSheet), which the map only notices a frame later
+    map.current.resize();
+    // a short strip has no room for the usual margin
+    const padding = Math.min(40, map.current.getContainer().clientHeight / 5);
+    if ("bounds" in target) map.current.fitBounds(target.bounds, { padding, maxZoom: 15 });
     else map.current.flyTo({ center: target.point, zoom: 11 });
   }, [target]);
 
@@ -115,12 +119,12 @@ export default function MapView({
   const lng = draft?.lng ?? selected?.lng;
   useEffect(() => {
     if (!map.current || lat === undefined || lng === undefined) return;
-    // the open card covers the bottom on phones and the left on wider screens
-    const { clientWidth, clientHeight } = map.current.getContainer();
+    // the open card covers the bottom on phones (45dvh, see Sheet in MapScreen; the cities take 68px on top) and the left on wider screens
+    const { clientWidth } = map.current.getContainer();
     map.current.easeTo({
       center: { lat, lng },
       zoom: Math.max(map.current.getZoom(), 11),
-      offset: !covered ? [0, 0] : clientWidth < 640 ? [0, -clientHeight * 0.22] : [180, 0],
+      offset: !covered ? [0, 0] : clientWidth < 640 ? [0, 34 - window.innerHeight * 0.225] : [180, 0],
     });
   }, [lat, lng, covered]);
 
@@ -217,7 +221,8 @@ export default function MapView({
   }, [draft]);
 
   return (
-    <div className="absolute inset-0">
+    // isolate: the markers' z-index must not lift them over the cards on top of the map
+    <div className="absolute inset-0 isolate">
       <div ref={container} className="h-full w-full" />
       {failed && (
         <p role="alert" className="absolute inset-x-4 top-4 rounded-card bg-white p-4">

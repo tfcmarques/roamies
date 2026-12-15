@@ -2,5 +2,5 @@
 export { Button, ButtonLink, buttonStyles, IconButton } from "./actions/Button";
 export type { ButtonSize, ButtonVariant } from "./actions/Button";
 export { Badge, Card, Chip, chipStyles, Stop } from "./content/Content";
-export { Checkbox, Choice, ErrorText, Field, Input, PinInput, Select, Textarea } from "./forms/Forms";
+export { Checkbox, Choice, CompactSelect, ErrorText, Field, Input, PinInput, Select, Textarea } from "./forms/Forms";
 export { Heading, headingSizes, Text, textSizes, textTones } from "./typography/Typography";

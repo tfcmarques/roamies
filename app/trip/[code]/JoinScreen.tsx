@@ -82,17 +82,17 @@ export function JoinScreen({
 
   return (
     <>
-      <Archie mood="wave" className="w-32" />
-      <div className="flex flex-col items-center gap-3 text-center">
+      <Archie mood="wave" className="w-20 sm:w-32" />
+      <div className="flex flex-col items-center gap-2 text-center sm:gap-3">
         <p className="font-medium text-ink/70">You&apos;re invited to</p>
         <Heading as="h1" size="title">{preview.name}</Heading>
         {preview.members.length > 0 && (
           <p className="flex items-center gap-3">
-            <span aria-hidden className="flex -space-x-2 text-xl">
+            <span aria-hidden className="flex -space-x-2 text-base">
               {preview.members.slice(0, 5).map((m) => (
                 <span
                   key={m.id}
-                  className="flex size-9 items-center justify-center rounded-full border-2 border-ink bg-sunshine"
+                  className="flex size-7 items-center justify-center rounded-full border-2 border-ink bg-sunshine"
                 >
                   {avatars[m.avatar] ?? "🙂"}
                 </span>
@@ -101,7 +101,7 @@ export function JoinScreen({
             {preview.members.length} {preview.members.length === 1 ? "friend is" : "friends are"} planning
           </p>
         )}
-        <p className="text-lg text-balance">
+        <p className="text-balance">
           Pin places, vote, and get a plan that fits everyone. No account needed.
         </p>
       </div>
@@ -138,10 +138,10 @@ export function JoinScreen({
             <Button disabled={busy}>That&apos;s me</Button>
           </form>
           <div className="flex flex-wrap gap-x-4">
-            <Button variant="quiet" onClick={() => setHasCode(!hasCode)}>
+            <Button variant="quiet" size="sm" onClick={() => setHasCode(!hasCode)}>
               {hasCode ? "Use my PIN" : "I have a reset code"}
             </Button>
-            <Button variant="quiet" onClick={() => pick(null)}>Not {member.name}</Button>
+            <Button variant="quiet" size="sm" onClick={() => pick(null)}>Not {member.name}</Button>
           </div>
           {!hasCode && <p className="text-sm text-ink/70">Forgot it? Ask an organizer to reset your PIN</p>}
         </Card>
@@ -149,7 +149,7 @@ export function JoinScreen({
         <>
           <Card>
             <Heading>Already in? Tap yourself</Heading>
-            <ul className="flex flex-wrap gap-3">
+            <ul className="flex flex-wrap gap-2 sm:gap-3">
               {preview.members.map((m) => (
                 <li key={m.id}>
                   <button

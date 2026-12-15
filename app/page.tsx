@@ -27,7 +27,7 @@ export default function Home() {
       <header className="sticky top-0 z-10 border-b-2 border-ink/10 bg-cream">
         <div className="mx-auto flex h-18 max-w-6xl items-center gap-4 px-4 md:gap-8">
           <Link href="/" className="flex items-center gap-3">
-            <ArchieIcon className="size-10 sm:size-11" />
+            <ArchieIcon className="size-9 sm:size-11" />
             <span className="text-2xl font-semibold text-ink">Roamies</span>
           </Link>
           <nav aria-label="On this page" className="ml-auto hidden gap-8 md:flex">
@@ -43,7 +43,7 @@ export default function Home() {
         </div>
       </header>
       <main>
-        <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-12 lg:min-h-[calc(100dvh-4.5rem)] lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+        <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 sm:gap-12 sm:py-12 lg:min-h-[calc(100dvh-4.5rem)] lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <div className="flex flex-col items-start gap-6">
             <Heading as="h1" size="display">
               Plan a trip everyone can actually go on
@@ -66,7 +66,7 @@ export default function Home() {
         </section>
 
         <section aria-labelledby="already" className="mx-auto max-w-6xl px-4">
-          <div className="flex flex-col gap-6 border-y-2 border-ink/10 py-8 md:flex-row md:items-start md:justify-between">
+          <div className="flex flex-col gap-6 border-y-2 border-ink/10 py-6 sm:py-8 md:flex-row md:items-start md:justify-between">
             <div className="shrink-0">
               <Heading id="already">
                 Already in a trip?
@@ -77,11 +77,11 @@ export default function Home() {
           </div>
         </section>
 
-        <section aria-labelledby="how" className="mx-auto max-w-6xl px-4 pt-24">
+        <section aria-labelledby="how" className="mx-auto max-w-6xl px-4 pt-14 sm:pt-24">
           <Heading id="how" size="title" className="md:text-center">
             From &ldquo;we should go&rdquo; to day one
           </Heading>
-          <ol className="pt-12">
+          <ol className="pt-8 sm:pt-12">
             {steps.map((step, i) => (
               <Milestone key={step.title} {...step} index={i} last={i === steps.length - 1} />
             ))}
@@ -89,11 +89,11 @@ export default function Home() {
         </section>
 
         <section aria-labelledby="facts" className="bg-sunshine">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 lg:grid-cols-[1fr_2fr]">
+          <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 sm:gap-10 sm:py-16 lg:grid-cols-[1fr_2fr]">
             <Heading id="facts" size="title">
               Good to know before you invite anyone
             </Heading>
-            <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            <dl className="grid gap-x-10 gap-y-5 sm:gap-y-8 sm:grid-cols-2">
               {facts.map(([term, text]) => (
                 <div key={term}>
                   <dt className="text-xl font-semibold">{term}</dt>
@@ -104,22 +104,22 @@ export default function Home() {
           </div>
         </section>
 
-        <section aria-labelledby="questions" className="mx-auto max-w-3xl px-4 py-16">
+        <section aria-labelledby="questions" className="mx-auto max-w-3xl px-4 py-10 sm:py-16">
           <Heading id="questions" size="title" className="pb-6">
             Questions friends ask
           </Heading>
           {questions.map(([question, answer]) => (
             <details key={question} className="border-b-2 border-ink/20 py-2">
-              <summary className="min-h-11 cursor-pointer content-center text-xl font-semibold">
+              <summary className="min-h-11 cursor-pointer content-center text-lg font-semibold sm:text-xl">
                 {question}
               </summary>
-              <p className="max-w-[40rem] pb-4 text-lg">{answer}</p>
+              <p className="max-w-[40rem] pb-4 text-base sm:text-lg">{answer}</p>
             </details>
           ))}
         </section>
 
         <section className="bg-teal">
-          <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 py-16 text-center md:flex-row md:justify-center md:gap-12 md:text-left">
+          <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 py-10 text-center sm:py-16 md:flex-row md:justify-center md:gap-12 md:text-left">
             <Archie mood="lead" className="w-44 shrink-0" />
             <div className="flex flex-col items-center gap-5 md:items-start">
               <Heading size="title">Where to first?</Heading>
@@ -214,8 +214,8 @@ const steps: Step[] = [
     text: "Pick a country, give it a name, and share one link. Friends open it, pick a name, and they're in.",
     color: "--route-1",
     scene: (
-      <div className="flex flex-col gap-4 rounded-card bg-white p-6">
-        <p className="truncate rounded-2xl border-2 border-ink/50 px-4 py-3 text-lg">…/trip/k7m2xq9w4d</p>
+      <div className="flex flex-col gap-4 rounded-card bg-white p-4 sm:p-6">
+        <p className="truncate rounded-2xl border-2 border-ink/50 px-4 py-2 text-base sm:py-3 sm:text-lg">…/trip/k7m2xq9w4d</p>
         <div className="flex -space-x-3">
           {["fox", "cat", "owl", "panda"].map((id) => (
             <span key={id} className="rounded-full border-4 border-white max-sm:last:hidden">
@@ -237,7 +237,7 @@ const steps: Step[] = [
     text: "The most voted pins come first. Votes and comments carry names, so quiet picks get noticed too.",
     color: "--route-3",
     scene: (
-      <div className="flex flex-col gap-3 rounded-card bg-white p-6 text-lg">
+      <div className="flex flex-col gap-3 rounded-card bg-white p-4 text-base sm:p-6 sm:text-lg">
         <p className="text-2xl font-semibold">The old bookshop</p>
         <p>3 votes: you, Bea, Tom</p>
         <p className="rounded-2xl bg-cream px-4 py-2">
@@ -262,7 +262,7 @@ const steps: Step[] = [
     text: "Roamies suggests days from your votes, grouped by neighborhood. Lock the dates and the plan becomes a roadmap, with each day drawn on the map.",
     color: "--route-5",
     scene: (
-      <ul className="flex flex-col gap-3 rounded-card bg-white p-6 text-lg">
+      <ul className="flex flex-col gap-3 rounded-card bg-white p-4 text-base sm:p-6 sm:text-lg">
         {[
           ["--route-1", "Old town", "4 stops, lunch by the river"],
           ["--route-2", "Today: the market quarter", "5 stops"],
@@ -302,7 +302,7 @@ function Milestone({ title, text, color, scene, index, last }: Step & { index: n
     </span>
   );
   return (
-    <li className="relative pb-20">
+    <li className="relative pb-12 sm:pb-20">
       {!last && (
         <>
           <RoadPiece from={phoneX(index)} to={phoneX(index + 1)} className="top-6 md:hidden" />
@@ -315,10 +315,10 @@ function Milestone({ title, text, color, scene, index, last }: Step & { index: n
       <span className="absolute top-0 hidden -translate-x-1/2 md:block" style={{ left: `${wideX(index)}%` }}>
         {marker}
       </span>
-      <div className="grid items-start gap-6 pl-[26%] md:grid-cols-2 md:gap-0 md:pl-0">
+      <div className="grid items-start gap-4 pl-[26%] sm:gap-6 md:grid-cols-2 md:gap-0 md:pl-0">
         <div className={`min-w-0 ${flipped ? "md:order-2 md:pl-[26%]" : "md:pr-[26%]"}`}>
-          <h3 className="pb-2 text-2xl font-semibold text-balance lg:text-3xl">{title}</h3>
-          <p className="max-w-[30rem] text-lg">{text}</p>
+          <h3 className="pb-2 text-xl font-semibold text-balance sm:text-2xl lg:text-3xl">{title}</h3>
+          <p className="max-w-[30rem] text-base sm:text-lg">{text}</p>
         </div>
         {/* the pictures repeat what the text says */}
         <div aria-hidden className={`min-w-0 ${flipped ? "md:pr-[16%]" : "md:pl-[16%]"}`}>

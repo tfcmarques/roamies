@@ -13,6 +13,7 @@ import type { TripData } from "./TripScreen";
 export function DatesCard({ me, trip, members, onChange }: TripData & { onChange: () => Promise<void> }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [editing, setEditing] = useState(false);
   const isOrganizer = members.some((m) => m.id === me && m.role === "organizer");
   const { start_date: start, end_date: end, dates_locked: locked } = trip;
   const range = start && end && `${showDate(start)} to ${showDate(end)}`;
@@ -22,6 +23,7 @@ export function DatesCard({ me, trip, members, onChange }: TripData & { onChange
     setError("");
     const { data, error } = await supabase.from("trips").update(values).eq("id", trip.id).select("id");
     if (error || !data.length) setError("That didn't save. Check the dates and your connection.");
+    else setEditing(false);
     await onChange();
     setBusy(false);
   }
@@ -53,7 +55,7 @@ export function DatesCard({ me, trip, members, onChange }: TripData & { onChange
     return (
       <Card>
         <div className="flex items-center gap-4">
-          <Archie mood="lead" className="w-20 shrink-0" />
+          <Archie mood="lead" className="w-14 shrink-0 sm:w-20" />
           <div>
             <Heading>{range}</Heading>
             <p>Dates are locked in. The trip is deleted after {showDate(addDays(end!, 14))}.</p>
@@ -61,7 +63,7 @@ export function DatesCard({ me, trip, members, onChange }: TripData & { onChange
         </div>
         <ErrorText>{error}</ErrorText>
         {isOrganizer && end! >= localToday() && (
-          <Button variant="quiet" disabled={busy} onClick={unlock}>
+          <Button variant="quiet" size="sm" disabled={busy} onClick={unlock}>
             Unlock dates
           </Button>
         )}
@@ -73,6 +75,25 @@ export function DatesCard({ me, trip, members, onChange }: TripData & { onChange
       <Card>
         <Heading>{range || "No dates yet"}</Heading>
         <p>An organizer locks the dates once everyone has confirmed.</p>
+      </Card>
+    );
+
+  if (!editing)
+    return (
+      <Card>
+        <div className="flex items-center justify-between gap-3">
+          <Heading>{range || "No dates yet"}</Heading>
+          <Button variant="quiet" size="sm" aria-label={range ? "Edit dates" : undefined} onClick={() => setEditing(true)}>
+            {range ? "Edit" : "Set dates"}
+          </Button>
+        </div>
+        <ErrorText>{error}</ErrorText>
+        {range && end >= localToday() && (
+          <Button size="sm" disabled={busy} onClick={lock}>
+            <LockIcon />
+            Lock these dates
+          </Button>
+        )}
       </Card>
     );
 
@@ -91,13 +112,17 @@ export function DatesCard({ me, trip, members, onChange }: TripData & { onChange
         </div>
         <ErrorText>{error}</ErrorText>
         <div className="flex flex-wrap items-center gap-3">
-          {range && end >= localToday() && (
-            <Button type="button" disabled={busy} onClick={lock}>
-              <LockIcon />
-              Lock these dates
-            </Button>
-          )}
-          <Button variant="secondary" disabled={busy}>Save dates</Button>
+          <Button disabled={busy}>Save dates</Button>
+          <Button
+            type="button"
+            variant="quiet"
+            onClick={() => {
+              setError("");
+              setEditing(false);
+            }}
+          >
+            Cancel
+          </Button>
         </div>
       </form>
     </Card>

@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactNode } from "react";
+import { touchTarget } from "../actions/Button";
 
 const cardTones = {
   /** Most cards: white on cream with a hairline. */
@@ -19,15 +20,15 @@ export function Card({
   children: ReactNode;
 }) {
   return (
-    <Tag className={`flex w-full flex-col gap-4 rounded-3xl border-2 p-5 sm:p-6 ${cardTones[tone]}`}>{children}</Tag>
+    <Tag className={`flex w-full flex-col gap-3 rounded-3xl border-2 p-4 sm:gap-4 sm:p-5 ${cardTones[tone]}`}>{children}</Tag>
   );
 }
 
 const stopSizes = {
-  sm: "size-6 border-2 text-xs",
-  md: "size-8 border-[3px] text-sm",
-  lg: "size-10 border-[3px] text-lg",
-  xl: "size-16 border-4 text-2xl",
+  sm: "size-5 border-2 text-xs",
+  md: "size-6 border-2 text-xs",
+  lg: "size-8 border-[3px] text-sm",
+  xl: "size-12 border-[3px] text-xl",
 };
 
 /** The numbered, ink-ringed stop: steps, days and stops on a route. */
@@ -73,15 +74,17 @@ const badgeTones = {
 export function Badge({ tone = "neutral", children }: { tone?: keyof typeof badgeTones; children: ReactNode }) {
   return (
     <span
-      className={`inline-flex min-h-8 w-fit items-center gap-1 rounded-full border-2 px-3 text-sm font-medium ${badgeTones[tone]}`}
+      className={`inline-flex min-h-6 w-fit items-center gap-1 rounded-full border-2 px-2 text-xs font-medium ${badgeTones[tone]}`}
     >
       {children}
     </span>
   );
 }
 
+/** As tall as a small button. */
 export const chipStyles =
-  "inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full border-2 border-ink bg-white px-4 font-medium transition-colors hover:bg-cream aria-pressed:bg-sunshine has-checked:bg-sunshine has-focus-visible:outline-4 has-focus-visible:outline-ink focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-60";
+  "relative inline-flex min-h-8 shrink-0 cursor-pointer items-center gap-2 rounded-full border-2 border-ink bg-white px-3 text-sm font-medium transition-colors hover:bg-cream aria-pressed:bg-sunshine has-checked:bg-sunshine has-focus-visible:outline-4 has-focus-visible:outline-ink focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-60 " +
+  touchTarget;
 
 /** A toggle: a filter on the map, an answer to pick. Sunshine when on. */
 export function Chip({ pressed, ...props }: ComponentProps<"button"> & { pressed?: boolean }) {

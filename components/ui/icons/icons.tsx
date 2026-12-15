@@ -105,3 +105,15 @@ export const CloseIcon = (p: Props) => (
     <path d="M18 6 6 18M6 6l12 12" />
   </Icon>
 );
+
+export const ChevronIcon = (p: Props) => (
+  <Icon {...p}>
+    <path d="m6 9 6 6 6-6" />
+  </Icon>
+);
+
+export const MoreIcon = (p: Props) => (
+  <Icon {...p}>
+    <path d="M5 12h.01M12 12h.01M19 12h.01" strokeWidth="3" />
+  </Icon>
+);

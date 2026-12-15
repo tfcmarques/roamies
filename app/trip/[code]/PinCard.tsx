@@ -93,10 +93,9 @@ export function PinCard({
   return (
     <>
       <div className="flex items-start justify-between gap-2">
-        <h2 className="min-w-0 text-2xl font-semibold break-words">{pin.name}</h2>
-        <IconButton label="Close" icon={<CloseIcon />} onClick={onClose} />
+        <h2 className="min-w-0 text-lg font-semibold sm:text-xl break-words">{pin.name}</h2>
+        <IconButton size="sm" label="Close" icon={<CloseIcon />} onClick={onClose} />
       </div>
-      <PinPhotos pin={pin} mine={mine} open={open} onChange={onChange} />
       <p className="flex flex-wrap gap-2 font-medium">
         <Badge tone="highlight">{pinTypes[pin.type]}</Badge>
         <Badge>{pinCategories[pin.category]}</Badge>
@@ -111,21 +110,24 @@ export function PinCard({
         </p>
       )}
       {pin.type !== "personal" && (
-        <p>
-          {pin.votes.length
-            ? `${voteCount(pin.votes.length)}: ${members
-                .filter((m) => pin.votes.some((v) => v.member_id === m.id))
-                .map((m) => (m.id === me ? "you" : m.name))
-                .join(", ")}`
-            : "No votes yet"}
-        </p>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <p className="min-w-0 grow basis-32">
+            {pin.votes.length
+              ? `${voteCount(pin.votes.length)}: ${members
+                  .filter((m) => pin.votes.some((v) => v.member_id === m.id))
+                  .map((m) => (m.id === me ? "you" : m.name))
+                  .join(", ")}`
+              : "No votes yet"}
+          </p>
+          {open && (
+            <Button size="sm" variant={voted ? "secondary" : "primary"} disabled={busy} onClick={toggleVote}>
+              {voted ? "Take back my vote" : "Vote for this"}
+            </Button>
+          )}
+        </div>
       )}
       <ErrorText>{error}</ErrorText>
-      {open && pin.type !== "personal" && (
-        <Button disabled={busy} onClick={toggleVote}>
-          {voted ? "Take back my vote" : "Vote for this"}
-        </Button>
-      )}
+      <PinPhotos pin={pin} mine={mine} open={open} onChange={onChange} />
       {pin.type === "personal" && <p>A side trip: anyone can come along.</p>}
       {owner && (
         <p className="flex items-center gap-2">
@@ -153,15 +155,15 @@ export function PinCard({
         className={`${buttonStyles({ variant: "secondary", size: "sm" })} self-start`}
       >
         Look up reviews
-        <ArrowOutIcon className="size-4" />
+        <ArrowOutIcon />
       </a>
       <PinComments pin={pin} me={me} members={members} onChange={onChange} />
       {open && mine && (
         <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" onClick={onEdit}>Edit</Button>
-          <Button variant="secondary" onClick={remove}>Remove</Button>
+          <Button variant="secondary" size="sm" onClick={onEdit}>Edit</Button>
+          <Button variant="secondary" size="sm" onClick={remove}>Remove</Button>
           {(pin.wiki_title || pin.wiki_file) && (
-            <Button variant="quiet" disabled={busy} onClick={forgetWiki}>
+            <Button variant="quiet" size="sm" disabled={busy} onClick={forgetWiki}>
               Wrong place? Hide its Wikipedia info
             </Button>
           )}

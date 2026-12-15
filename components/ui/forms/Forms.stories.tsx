@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { Checkbox, Choice, ErrorText, Field, Input, PinInput, Select, Textarea } from "./Forms";
+import { useState } from "react";
+import { Checkbox, Choice, CompactSelect, ErrorText, Field, Input, PinInput, Select, Textarea } from "./Forms";
 
 const meta = {
   title: "Forms/Fields",
@@ -31,13 +32,16 @@ export const SelectBox: Story = {
   },
 };
 
-export const CompactSelect: Story = {
-  render: () => (
-    <Select compact aria-label="How to get there" defaultValue="By car">
-      <option>By car</option>
-      <option>On foot</option>
-    </Select>
-  ),
+export const SmallSelect: Story = {
+  render: function SmallSelect() {
+    const [picked, setPicked] = useState("By car");
+    return (
+      <CompactSelect shown={picked} aria-label="How to get there" value={picked} onChange={(e) => setPicked(e.target.value)}>
+        <option>By car</option>
+        <option>On foot</option>
+      </CompactSelect>
+    );
+  },
 };
 
 export const TextArea: Story = { args: { label: "Note", hint: "Optional", children: <Textarea rows={3} /> } };

@@ -3,6 +3,7 @@
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { ArchieIcon } from "@/components/brand/Archie";
 import { FriendsIcon, HelpIcon, MapIcon, RouteIcon, WalletIcon } from "@/components/ui/icons/icons";
+import { DragSheet } from "@/components/DragSheet";
 import { LazyMap } from "@/components/LazyMap";
 import type { Target } from "@/components/MapView";
 import { Button, IconButton } from "@/components/ui";
@@ -50,6 +51,7 @@ export function TripHome(props: TripData & { onChange: () => Promise<void> }) {
     const today = tripDay(trip.start_date!, trip.end_date!, localToday());
     return typeof today === "number" ? (days[today]?.id ?? null) : null;
   });
+  const [sheetStop, setSheetStop] = useState(1);
   const [touring, setTouring] = useState(() => !wasOnboarded());
 
   const tabs: Tab[] = ["plan", "friends"];
@@ -75,7 +77,9 @@ export function TripHome(props: TripData & { onChange: () => Promise<void> }) {
       west === undefined || south === undefined || east === undefined || north === undefined
         ? null
         : { bounds: [west, south, east, north] },
-    [west, south, east, north],
+    // a new map size frames the day again, so sheetStop is a dependency on purpose
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [west, south, east, north, sheetStop],
   );
   const view = useMemo<RoadmapView>(() => {
     const shown = road.find((d) => d.id === openDay && d.stops.length);
@@ -100,8 +104,9 @@ export function TripHome(props: TripData & { onChange: () => Promise<void> }) {
     <MapScreen {...props} routes={view.routes} roadmap={onRoad ? view : undefined} openPanel={panel} onPanel={setPanel} />
   );
   const side = (
-    <div className="min-h-0 grow overflow-y-auto">
-      <div className="mx-auto flex max-w-lg flex-col gap-4 px-4 py-5 lg:px-6">
+    // keyed so every tab opens at its own top instead of where the last one was scrolled to
+    <div key={onRoad ? "road" : tab} className="min-h-0 grow overflow-y-auto">
+      <div className="mx-auto flex max-w-lg flex-col gap-3 px-4 py-4 sm:gap-4 sm:py-5 lg:px-6">
         {onRoad && (
           <Roadmap
             {...props}
@@ -119,7 +124,7 @@ export function TripHome(props: TripData & { onChange: () => Promise<void> }) {
         )}
         {tab === "plan" && !onRoad && (
           <>
-            {locked && <Button variant="quiet" onClick={() => setEditing(false)}>Back to the roadmap</Button>}
+            {locked && <Button variant="quiet" size="sm" onClick={() => setEditing(false)}>Back to the roadmap</Button>}
             <PlanScreen {...props} legs={legs} onShowPin={showPin} />
           </>
         )}
@@ -134,14 +139,16 @@ export function TripHome(props: TripData & { onChange: () => Promise<void> }) {
     setTab(t);
     if (t === "budget") props.onChange();
   };
-  const progress = <TripProgress {...props} />;
 
   return (
-    <main className="flex h-dvh flex-col">
-      <header className="flex flex-col gap-3 border-b-2 border-ink/10 bg-cream px-4 py-3">
+    <main className="flex h-dvh flex-col text-sm">
+      <header className="border-b-2 border-ink/10 bg-cream px-4 py-2 lg:py-3">
         <div className="flex items-center gap-3">
-          <ArchieIcon className="size-10 shrink-0" />
-          <h1 className="min-w-0 flex-1 truncate text-xl font-semibold sm:text-2xl">{trip.name}</h1>
+          <ArchieIcon className="size-9 shrink-0" />
+          <div className="min-w-0 flex-1">
+            <h1 className="truncate text-lg leading-5 font-semibold lg:text-xl">{trip.name}</h1>
+            {!wide && <TripProgress {...props} compact />}
+          </div>
           {wide && (
             <nav aria-label="Trip" className="flex gap-1 rounded-full border-2 border-ink/10 bg-white p-1">
               {tabs.map((t) => {
@@ -151,7 +158,7 @@ export function TripHome(props: TripData & { onChange: () => Promise<void> }) {
                     key={t}
                     aria-pressed={tab === t}
                     onClick={() => pick(t)}
-                    className="flex min-h-11 items-center gap-2 rounded-full px-4 font-medium transition-colors hover:bg-cream aria-pressed:bg-sunshine"
+                    className="flex min-h-8 items-center gap-2 rounded-full px-3 font-medium transition-colors hover:bg-cream aria-pressed:bg-sunshine"
                   >
                     <Icon />
                     {label(t)}
@@ -160,29 +167,30 @@ export function TripHome(props: TripData & { onChange: () => Promise<void> }) {
               })}
             </nav>
           )}
-          <IconButton label="How it works" icon={<HelpIcon />} onClick={() => setTouring(true)} />
+          <IconButton size="sm" label="How it works" icon={<HelpIcon />} onClick={() => setTouring(true)} />
         </div>
-        {!wide && progress}
       </header>
       {wide ? (
         <div className="flex min-h-0 grow">
           <div className="flex w-md shrink-0 flex-col border-r-2 border-ink/10">
-            <div className="border-b-2 border-ink/10 px-6 py-4">{progress}</div>
+            <div className="border-b-2 border-ink/10 px-6 py-4"><TripProgress {...props} /></div>
             {side}
           </div>
           <div className="flex min-w-0 grow flex-col">{map}</div>
         </div>
       ) : tab === "map" ? (
         map
-      ) : (
-        <>
-          {onRoad && (
-            <div className="relative h-[34dvh] shrink-0">
-              <LazyMap {...view} covered={false} draft={null} selectedId={null} onTap={() => {}} onPin={showPin} />
-            </div>
-          )}
+      ) : onRoad ? (
+        // the road is a panel over the map, as map apps do, not a cut under it
+        <DragSheet
+          stop={sheetStop}
+          onStop={setSheetStop}
+          map={<LazyMap {...view} covered={false} draft={null} selectedId={null} onTap={() => {}} onPin={showPin} />}
+        >
           {side}
-        </>
+        </DragSheet>
+      ) : (
+        side
       )}
       {!wide && (
         <nav
@@ -197,9 +205,9 @@ export function TripHome(props: TripData & { onChange: () => Promise<void> }) {
                 key={t}
                 aria-pressed={tab === t}
                 onClick={() => pick(t)}
-                className="group flex min-h-16 flex-col items-center justify-center gap-1 text-sm font-medium"
+                className="group flex min-h-13 flex-col items-center justify-center gap-0.5 text-xs font-medium"
               >
-                <span className="rounded-full px-4 py-1 transition-colors group-aria-pressed:bg-sunshine">
+                <span className="rounded-full px-3 py-0.5 transition-colors group-aria-pressed:bg-sunshine">
                   <Icon />
                 </span>
                 {label(t)}

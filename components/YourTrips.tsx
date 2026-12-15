@@ -37,7 +37,7 @@ export function YourTrips() {
           <li key={code}>
             <Link
               href={`/trip/${code}`}
-              className="flex min-h-12 items-center rounded-2xl bg-white px-4 py-2 text-lg font-medium break-words underline"
+              className="flex min-h-10 items-center rounded-2xl bg-white px-4 py-2 text-base font-medium break-words underline"
             >
               {name}
             </Link>

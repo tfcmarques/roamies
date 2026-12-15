@@ -218,5 +218,5 @@ export function TripScreen({ code }: { code: string }) {
 }
 
 function Narrow({ children }: { children: ReactNode }) {
-  return <main className="mx-auto flex max-w-lg flex-col items-center gap-6 px-4 py-10">{children}</main>;
+  return <main className="mx-auto flex max-w-lg flex-col items-center gap-4 px-4 py-6 text-sm sm:gap-6 sm:py-10">{children}</main>;
 }

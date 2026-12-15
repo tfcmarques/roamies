@@ -54,7 +54,7 @@ export function Roadmap({
     <>
       <Card>
         <div className="flex items-center gap-4">
-          <Archie mood={today === "after" ? "wiggle" : "lead"} className="w-20 shrink-0" />
+          <Archie mood={today === "after" ? "wiggle" : "lead"} className="w-14 shrink-0 sm:w-20" />
           <div>
             <Heading>{headline(today, road.length)}</Heading>
             <p>
@@ -63,10 +63,10 @@ export function Roadmap({
             </p>
           </div>
         </div>
-        {onEdit && <Button variant="secondary" onClick={onEdit}>Edit days</Button>}
+        {onEdit && <Button variant="secondary" size="sm" onClick={onEdit}>Edit days</Button>}
       </Card>
 
-      {!road.length && <p className="text-lg">No days were planned.</p>}
+      {!road.length && <p>No days were planned.</p>}
       <ol>
         {road.map((day, i) => {
           const x = roadX(i);
@@ -77,13 +77,13 @@ export function Roadmap({
           return (
             <li key={day.id} ref={isToday ? here : undefined} className="relative scroll-mt-6 pb-10 last:pb-0">
               {/* spans the whole item, so an open day sits on it */}
-              {i < road.length - 1 && <RoadPiece from={x} to={roadX(i + 1)} className="top-8" />}
+              {i < road.length - 1 && <RoadPiece from={x} to={roadX(i + 1)} className="top-6" />}
               <button
                 aria-expanded={open}
                 onClick={() => onOpenDay(open ? null : day.id)}
                 className={`relative flex w-full items-center gap-3 ${x > 50 ? "flex-row-reverse text-right" : "text-left"}`}
-                // centers the 4rem milestone on the road
-                style={x > 50 ? { paddingRight: `calc(${100 - x}% - 2rem)` } : { paddingLeft: `calc(${x}% - 2rem)` }}
+                // centers the 3rem milestone on the road
+                style={x > 50 ? { paddingRight: `calc(${100 - x}% - 1.5rem)` } : { paddingLeft: `calc(${x}% - 1.5rem)` }}
               >
                 <Stop size="xl" color={`var(${day.color})`} current={isToday}>
                   {i + 1}
@@ -92,7 +92,7 @@ export function Roadmap({
                   <Archie
                     mood="lead"
                     // in the middle there's room on the other side; next to the label it would be squeezed
-                    className={`w-14 shrink-0 ${x === 50 ? "absolute right-[calc(50%+2.75rem)]" : ""}`}
+                    className={`w-12 shrink-0 ${x === 50 ? "absolute right-[calc(50%+2.25rem)]" : ""}`}
                   />
                 )}
                 <span className="min-w-0 rounded-2xl bg-cream px-2 py-1 font-medium">
@@ -103,7 +103,7 @@ export function Roadmap({
               </button>
               {open && (
                 <div
-                  className="relative mt-3 flex flex-col gap-1 rounded-3xl border-4 bg-white p-4"
+                  className="relative mt-3 flex flex-col gap-1 rounded-3xl border-4 bg-white p-3 sm:p-4"
                   style={{ borderColor: `var(${day.color})` }}
                 >
                   {!day.stops.length && <p>Nothing planned. Follow your nose, like Archie.</p>}
@@ -112,14 +112,14 @@ export function Roadmap({
                       <li key={pin.id}>
                         <button
                           onClick={() => onShowPin(pin.id)}
-                          className="flex min-h-11 w-full items-center gap-3 rounded-2xl bg-cream p-2 pr-3 text-left transition-colors hover:bg-sunshine/40"
+                          className="flex min-h-11 w-full items-center gap-2 rounded-2xl bg-cream px-2 py-1 pr-3 text-left transition-colors hover:bg-sunshine/40"
                         >
                           <Stop color={`var(${day.color})`}>
                             {n + 1}
                           </Stop>
                           <span className="min-w-0 break-words">
                             {pinIcons[pin.category]} <span className="font-medium">{pin.name}</span>
-                            {meals[n] && <span className="block text-sm text-ink/70">{meals[n]}</span>}
+                            {meals[n] && <span className="block text-ink/70">{meals[n]}</span>}
                             {pin.note && <span className="block text-sm whitespace-pre-wrap text-ink/70">{pin.note}</span>}
                           </span>
                         </button>

@@ -12,24 +12,24 @@ Everything sits on a 4px grid, using Tailwind's steps: `gap-2` (8), `gap-3` (12)
 | --- | --- |
 | Inside a row: icon to label | 8px (`gap-2`) |
 | Between rows in a list | 8px (`gap-2`) |
-| Between controls in a card | 16px (`gap-4`) |
-| Card padding | 20px phone, 24px laptop (`p-5 sm:p-6`) |
-| Between cards | 16px (`gap-4`) |
+| Between blocks in a card | 12px phone, 16px laptop (`gap-3 sm:gap-4`) |
+| Card padding | 16px phone, 20px laptop (`p-4 sm:p-5`) |
+| Between cards | 12px phone, 16px laptop (`gap-3 sm:gap-4`) |
 | Page edges | 16px phone (`px-4`), 24px side panel (`px-6`) |
-| Between homepage sections | 96px (`pt-24`) |
+| Between homepage sections | 56px phone, 96px laptop (`pt-14 sm:pt-24`) |
 
 Space inside a group is always smaller than space between groups.
 
 ## Heights
 
-Anything you can press is at least 44px tall, the touch target size.
+One scale for phone and laptop. Anything you can press reacts to touch over at least 40px: 32px controls stretch theirs to 44px with `touchTarget`. Controls side by side share one height.
 
 | Height | Used by |
 | --- | --- |
-| 44px | `sm` buttons, icon buttons, chips, checkboxes |
-| 48px | `md` buttons, inputs, selects |
-| 56px | `lg` buttons |
-| 64px | Phone tab bar |
+| 32px | `sm` buttons, icon buttons, chips, `CompactSelect` |
+| 40px | `md` buttons, inputs, selects |
+| 48px | `lg` buttons |
+| 52px | Phone tab bar |
 
 ## Radius
 

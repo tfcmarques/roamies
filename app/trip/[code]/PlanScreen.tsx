@@ -22,9 +22,10 @@ import {
 import { useState } from "react";
 import { Archie } from "@/components/brand/Archie";
 import { Leg } from "@/components/Leg";
+import { RowMenu } from "@/components/RowMenu";
 import { SideTrip } from "@/components/SideTrip";
 import { GripIcon, PlusIcon } from "@/components/ui/icons/icons";
-import { Button, buttonStyles, Card, Heading, Stop } from "@/components/ui";
+import { Button, Card, Heading, Stop } from "@/components/ui";
 import type { Enums, Tables } from "@/lib/database.types";
 import { confirmAction } from "@/lib/confirm";
 import { dayLabel, tripLength } from "@/lib/dates";
@@ -223,25 +224,30 @@ export function PlanScreen(
   const canAct = isOrganizer || open;
   const menu = (pin: Pin, stop?: Stop) =>
     canAct && days.length > 0 ? (
-      <details className="open:w-full">
-        <summary className={`${buttonStyles({ variant: "secondary", size: "sm" })} w-fit cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
-          {isOrganizer ? (stop ? "Move" : "Add to a day") : "Propose a change"}
-        </summary>
-        <div className="flex flex-wrap gap-2 pt-2">
-          {days.map((day, i) =>
-            day.id === stop?.day_id ? null : (
-              <Button variant="secondary" size="sm" key={day.id} disabled={busy} onClick={() => act(pin, stop, day.id)}>
-                Day {i + 1}
-              </Button>
-            ),
-          )}
-          {stop && (
-            <Button variant="secondary" size="sm" disabled={busy} onClick={() => act(pin, stop, null)}>
-              Remove from plan
+      <RowMenu
+        label={
+          isOrganizer
+            ? stop
+              ? `Move ${pin.name}`
+              : `Add ${pin.name} to a day`
+            : `Propose a change for ${pin.name}`
+        }
+        icon={stop ? undefined : <PlusIcon />}
+        title={isOrganizer ? (stop ? "Move to" : "Add to") : stop ? "Propose moving to" : "Propose adding to"}
+      >
+        {days.map((day, i) =>
+          day.id === stop?.day_id ? null : (
+            <Button variant="secondary" size="sm" key={day.id} disabled={busy} onClick={() => act(pin, stop, day.id)}>
+              Day {i + 1}
             </Button>
-          )}
-        </div>
-      </details>
+          ),
+        )}
+        {stop && (
+          <Button variant="secondary" size="sm" disabled={busy} onClick={() => act(pin, stop, null)}>
+            Remove from plan
+          </Button>
+        )}
+      </RowMenu>
     ) : null;
 
   return (
@@ -250,8 +256,8 @@ export function PlanScreen(
       {!days.length && (
         <Card>
           <div className="flex items-center gap-4">
-            <Archie mood={groupPins.length ? "lead" : "sniff"} className="w-20 shrink-0" />
-            <p className="text-lg">
+            <Archie mood={groupPins.length ? "lead" : "sniff"} className="w-14 shrink-0 sm:w-20" />
+            <p>
               {!groupPins.length
                 ? "No group pins to plan yet. Drop some on the map first."
                 : isOrganizer
@@ -264,11 +270,11 @@ export function PlanScreen(
       {isOrganizer && (
         <div className="flex flex-wrap gap-2">
           {groupPins.length > 0 && (
-            <Button variant="secondary" disabled={busy} onClick={suggest}>
+            <Button variant="secondary" size="sm" disabled={busy} onClick={suggest}>
               {days.length ? "Suggest a new plan" : "Suggest days"}
             </Button>
           )}
-          <Button variant="secondary" disabled={busy} onClick={addDay}>
+          <Button variant="secondary" size="sm" disabled={busy} onClick={addDay}>
             <PlusIcon />
             Add a day
           </Button>
@@ -352,10 +358,10 @@ export function PlanScreen(
           </Heading>
           <ul className="flex flex-col gap-2">
             {unplanned.map((pin) => (
-              <li key={pin.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-cream p-3">
-                <button onClick={() => onShowPin(pin.id)} className="min-h-11 min-w-0 grow basis-40 text-left">
+              <li key={pin.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl bg-cream p-2 pl-3">
+                <button onClick={() => onShowPin(pin.id)} className="min-h-11 min-w-0 flex-1 text-left">
                   {pinIcons[pin.category]} <span className="font-medium">{pin.name}</span>
-                  <span className="block text-sm text-ink/70">{voteCount(pin.votes.length)}</span>
+                  <span className="block text-ink/70">{voteCount(pin.votes.length)}</span>
                 </button>
                 {menu(pin)}
               </li>
@@ -385,14 +391,14 @@ function Day({
   // a day with stops takes drops through those stops
   const { setNodeRef } = useDroppable({ id, disabled: !empty });
   return (
-    <section ref={setNodeRef} className="flex w-full flex-col gap-3 rounded-3xl border-2 border-ink/10 bg-white p-4 sm:p-5">
+    <section ref={setNodeRef} className="flex w-full flex-col gap-3 rounded-3xl border-2 border-ink/10 bg-white p-3 sm:p-5">
       <div className="flex items-center gap-3">
         <Stop size="lg" color={`var(${routeColor(number - 1)})`}>
           {number}
         </Stop>
-        <h2 className="grow text-xl font-semibold">{label}</h2>
+        <h2 className="grow text-base font-semibold sm:text-lg">{label}</h2>
         {onRemove && (
-          <Button variant="quiet" onClick={onRemove} aria-label={`Remove ${label}`}>
+          <Button variant="quiet" size="sm" onClick={onRemove} aria-label={`Remove ${label}`}>
             Remove
           </Button>
         )}
@@ -432,7 +438,7 @@ function StopItem({
       className={isDragging ? "relative z-10" : undefined}
     >
       <div
-        className={`flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border-2 bg-cream p-2 pr-3 ${isDragging ? "border-ink shadow-lg" : "border-transparent"}`}
+        className={`flex flex-wrap items-center gap-x-2 gap-y-2 rounded-2xl border-2 bg-cream p-1 pr-2 sm:gap-x-3 sm:p-2 sm:pr-3 ${isDragging ? "border-ink shadow-lg" : "border-transparent"}`}
       >
         {draggable && (
           <button
@@ -440,7 +446,7 @@ function StopItem({
             {...attributes}
             {...listeners}
             aria-label={`Drag ${pin.name}`}
-            className="flex size-11 shrink-0 cursor-grab touch-none items-center justify-center rounded-xl text-ink/70 transition-colors hover:bg-white hover:text-ink"
+            className="flex h-10 w-7 shrink-0 cursor-grab touch-none items-center justify-center rounded-xl text-ink/70 transition-colors hover:bg-white hover:text-ink"
           >
             <GripIcon />
           </button>
@@ -448,9 +454,9 @@ function StopItem({
         <Stop color={color} className={draggable ? undefined : "ml-1"}>
           {number}
         </Stop>
-        <button onClick={onShow} className="min-h-11 min-w-0 grow basis-32 text-left break-words">
+        <button onClick={onShow} className="min-h-10 min-w-0 flex-1 text-left break-words">
           {pinIcons[pin.category]} <span className="font-medium">{pin.name}</span>
-          <span className="block text-sm text-ink/70">
+          <span className="block text-ink/70">
             {meal && `${meal} · `}
             {voteCount(pin.votes.length)}
           </span>

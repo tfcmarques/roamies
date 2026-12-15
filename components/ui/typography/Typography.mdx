@@ -15,17 +15,17 @@ One family: **Fredoka**, a rounded sans loaded from Google Fonts in `theme/fonts
 
 | Size | Px (phone → laptop) | Use for |
 | --- | --- | --- |
-| `display` | 48 → 72 | The one line that opens a marketing page |
-| `title` | 36 → 48 | Page titles, landing section titles |
-| `section` | 24 | Card and panel titles. The default |
-| `item` | 20 | Groups inside a card: a day, a list |
+| `display` | 36 → 72 | The one line that opens a marketing page |
+| `title` | 24 → 48 | Page titles, landing section titles |
+| `section` | 18 → 20 | Card and panel titles. The default |
+| `item` | 16 → 18 | Groups inside a card: a day, a list |
 
 <Canvas of={Stories.HeadingScale} />
 <Controls />
 
 ## Text
 
-`Text` has four sizes and two tones. `muted` (ink at 70%) is for hints and meta; it still reads at 5.6:1 on cream.
+`Text` has four sizes and two tones. `lead` and `body` drop one step on phones; reading text stays at 14px or more. Inside a trip the page itself is set to 14px, so plain paragraphs need no size. Only badges, the tab bar and the progress line use 12px. `muted` (ink at 70%) is for hints and meta; it still reads at 5.6:1 on cream.
 
 <Canvas of={Stories.TextScale} />
 

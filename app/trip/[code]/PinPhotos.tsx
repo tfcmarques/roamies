@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ChangeEvent } from "react";
-import { ErrorText } from "@/components/ui";
+import { Button, buttonStyles, ErrorText } from "@/components/ui";
 import { confirmAction } from "@/lib/confirm";
 import { shrinkPhoto } from "@/lib/photo";
 import type { Pin } from "@/lib/pins";
@@ -90,12 +90,12 @@ export function PinPhotos({
               <img
                 src={`data:image/jpeg;base64,${photo.data}`}
                 alt={`${pin.name}, photo ${i + 1}`}
-                className="h-40 rounded-2xl object-cover"
+                className="h-28 rounded-2xl object-cover sm:h-40"
               />
               {mine && (
-                <button disabled={busy} onClick={() => remove(photo.id)} className="min-h-11 self-start underline">
+                <Button variant="quiet" size="sm" disabled={busy} onClick={() => remove(photo.id)}>
                   Remove photo {i + 1}
-                </button>
+                </Button>
               )}
             </li>
           ))}
@@ -105,7 +105,7 @@ export function PinPhotos({
               <img
                 src={photoUrl(pin.wiki_file)}
                 alt={pin.name}
-                className="h-40 w-full rounded-2xl bg-cream object-cover"
+                className="h-28 w-full rounded-2xl bg-cream object-cover sm:h-40"
               />
               <a
                 href={photoPage(pin.wiki_file)}
@@ -120,7 +120,7 @@ export function PinPhotos({
         </ul>
       )}
       {mine && open && pin.photo_count < 3 && (
-        <label className="flex min-h-11 cursor-pointer items-center self-start rounded-full border-2 border-ink bg-white px-4 font-medium transition-colors hover:bg-cream has-focus-visible:outline-4 has-focus-visible:outline-ink">
+        <label className={`${buttonStyles({ variant: "secondary", size: "sm" })} cursor-pointer self-start has-focus-visible:outline-4 has-focus-visible:outline-ink`}>
           {busy ? "One moment…" : "Add a photo"}
           <input type="file" accept="image/*" disabled={busy} onChange={add} className="sr-only" />
         </label>

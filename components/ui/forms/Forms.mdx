@@ -7,7 +7,7 @@ import * as Stories from "./Forms.stories";
 
 # Forms
 
-`Field` puts a label above its control, with an optional hint underneath. Controls are `Input`, `Select`, `Textarea` and `PinInput`: all 48px tall with the same border, radius and yellow focus ring. `Checkbox`, `Choice` and `ErrorText` complete the set. `<Select compact>` is 44px tall and as wide as its options, for a setting inside a line of text, such as how to get to the next stop; give it an `aria-label`.
+`Field` puts a label above its control, with an optional hint underneath. Controls are `Input`, `Select`, `Textarea` and `PinInput`: all 40px tall with the same border, radius and yellow focus ring. `Checkbox`, `Choice` and `ErrorText` complete the set. Both selects draw their own arrow, 12px from the edge like the text. `CompactSelect` is as small as a small button, for a setting inside a line of text, such as how to get to the next stop; give it an `aria-label`.
 
 <Canvas of={Stories.TextInput} />
 <Controls />
@@ -39,11 +39,11 @@ For picking one of two to five options. Chips turn sunshine when picked. Six or 
   <Dont example={<div className="w-full"><Field label="Starts (optional, you can add it later)"><Input type="date" /></Field></div>}>
     Pack asides into the label in brackets.
   </Dont>
-  <Do example={<Choice name="d1" legend="See or eat?" options={{ see: "See", eat: "Eat" }} selected="see" />}>
+  <Do example={<Choice name="d1" legend="See, eat or shop?" options={{ see: "See", eat: "Eat", shop: "Shop" }} selected="see" />}>
     Use `Choice` for a handful of options people should see at once.
   </Do>
-  <Dont example={<div className="w-full"><Field label="See or eat?"><Select><option>See</option><option>Eat</option></Select></Field></div>}>
-    Hide two options in a `Select`. It takes an extra tap to see them.
+  <Dont example={<div className="w-full"><Field label="See, eat or shop?"><Select><option>See</option><option>Eat</option><option>Shop</option></Select></Field></div>}>
+    Hide three options in a `Select`. It takes an extra tap to see them.
   </Dont>
   <Do>
     Keep every control in a form at full width of its column, and the submit button at the end.

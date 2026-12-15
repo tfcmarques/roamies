@@ -50,23 +50,24 @@ export function PinComments({
 
   return (
     <div className="flex flex-col gap-3">
-      <h3 className="text-lg font-semibold">What friends say</h3>
+      <h3 className="text-base font-semibold">What friends say</h3>
       {pin.comments.length > 0 && (
         <ul className="flex flex-col gap-2">
           {pin.comments.map((c) => (
-            <li key={c.id} className="rounded-2xl bg-cream px-4 py-2">
+            <li key={c.id} className="rounded-2xl bg-cream px-3 py-2">
               <p className="break-words whitespace-pre-wrap">
                 <span className="font-medium">{name(c.member_id)}:</span> {c.body}
               </p>
               {c.member_id === me && (
-                <button
+                <Button
+                  variant="quiet"
+                  size="sm"
                   disabled={busy}
                   onClick={() => remove(c.id)}
                   aria-label={`Remove your comment: ${c.body}`}
-                  className="min-h-11 text-sm underline"
                 >
                   Remove
-                </button>
+                </Button>
               )}
             </li>
           ))}
@@ -77,7 +78,7 @@ export function PinComments({
           <Textarea name="body" required maxLength={280} rows={2} />
         </Field>
         <ErrorText>{error}</ErrorText>
-        <Button variant="secondary" disabled={busy}>Post</Button>
+        <Button variant="secondary" size="sm" disabled={busy}>Post</Button>
       </form>
     </div>
   );
